@@ -9,10 +9,10 @@ class QuizQuestion {
   final QuestionCategory category; // 24 categories defined by API (+ unknown)
   final String question;
   final String correctAnswer;
-  final List<String> wrongAnswers; // length 1 (boolean) or 3 (multiple choice)
+  final List<String> allAnswers; // length 2 (boolean) or 4 (multiple choice)
 
   QuizQuestion(this.type, this.difficulty, this.category, this.question,
-      this.correctAnswer, this.wrongAnswers);
+      this.correctAnswer, this.allAnswers);
 
   @override
   String toString() => 'QuizQuestion(\n'
@@ -21,6 +21,6 @@ class QuizQuestion {
       '    $category,\n'
       '    $question,\n'
       '    $correctAnswer,\n'
-      '    $wrongAnswers\n'
+      '    $allAnswers\n'
       ')';
 }
