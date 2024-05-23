@@ -1,59 +1,73 @@
 import 'package:final_project/helpers/question_retriever.dart';
-import 'package:final_project/models/quiz_question.dart';
+import 'package:final_project/providers/question_provider.dart';
+import 'package:final_project/views/score_page.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  final testQuestions =
-      _testQuestionRetriever(); // temporary field - used to test API querying
-  MyApp({super.key});
+  const MyApp({super.key});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false, // remove debug banner
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-      ),
-      home: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-          title: const Text('Trivia App'),
-        ),
-        // Display questions from test query (or loading wheel)
-        body: FutureBuilder(
-          future: testQuestions,
-          builder: (context, snapshot) {
-            if (snapshot.hasData) {
-              return ListView(
-                  scrollDirection: Axis.vertical,
-                  children: snapshot.data as List<Text>);
-            }
-            return const CircularProgressIndicator();
-          },
-        ),
-      ),
-    );
+    return ChangeNotifierProvider(
+        create: (context) => QuestionProvider(),
+        child: Consumer<QuestionProvider>(
+            builder: (context, provider, child) => MaterialApp(
+                  debugShowCheckedModeBanner: false, // remove debug banner
+                  theme: ThemeData(
+                    colorScheme:
+                        ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+                    useMaterial3: true,
+                  ),
+                  initialRoute: '/home',
+                  routes: {
+                    '/home': (context) => _home(context, provider),
+                    '/score': (context) => const ScorePage()
+                  },
+                )));
   }
-}
+
+  Widget _home(context, provider) => Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        title: Text(
+          'Trivia App',
+          style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+        ),
+        actions: [
+          _questionButton(provider),
+          ElevatedButton(
+              onPressed: () => Navigator.pushNamed(context, '/score'),
+              child: const Text('Go to score page'))
+        ],
+      ),
+      // Display questions
+      body: ListView(
+          scrollDirection: Axis.vertical,
+          children: _questionToText(provider.questions)));
+
+  Widget _questionButton(provider) => ElevatedButton(
+      onPressed: () => _testQuestionRetriever(provider),
+      child: const Text('Get questions'));
 
 // Temporary method to test API querying.
-// Will return a future with a list of text widgets containing the questions
-// retrieved from a test query
-Future<List<Text>> _testQuestionRetriever() async {
-  const tenQuestionsQuery =
-      'https://opentdb.com/api.php?amount=10&encode=base64';
-  QuestionRetriever queryMaker = QuestionRetriever(tenQuestionsQuery);
-  List<QuizQuestion> questions = await queryMaker.getQuestions();
-  List<Text> questionTextWidgets = [];
-  for (var question in questions) {
-    questionTextWidgets.add(Text(question.toString()));
+// Will update provider with questions retrieved from test query
+  void _testQuestionRetriever(QuestionProvider provider) async {
+    QuestionRetriever querier = QuestionRetriever(provider, amount: 5);
+    await querier.fetchAndUpdateQuestions(); //await?
   }
 
-  return questionTextWidgets;
+  List<Text> _questionToText(questions) {
+    List<Text> questionTextWidgets = [];
+    for (var question in questions) {
+      questionTextWidgets.add(Text(question.toString()));
+    }
+
+    return questionTextWidgets;
+  }
 }
