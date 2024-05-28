@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class ScorePage extends StatelessWidget {
-  const ScorePage({super.key});
+  final int score;
+
+  const ScorePage(this.score, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +21,7 @@ class ScorePage extends StatelessWidget {
         body: Center(
           child: Column(
             children: [
-              const Text('You got 10 questions correct!'),
+              Text('You got $score questions correct!'),
               ElevatedButton(
                 child: const Text('Return home'),
                 onPressed: () =>
