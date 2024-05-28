@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
                   initialRoute: '/home',
                   routes: {
                     '/home': (context) => _home(context, provider),
-                    '/score': (context) => const ScorePage()
+                    '/score': (context) => ScorePage(42)
                   },
                 )));
   }
