@@ -1,5 +1,6 @@
 import 'package:final_project/models/category.dart';
 import 'package:final_project/models/question_type.dart';
+import 'package:final_project/providers/score_provider.dart';
 import 'package:final_project/views/score_page.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/models/quiz_question.dart';
@@ -44,7 +45,7 @@ class _StreakGameState extends State<StreakGame> {
         actions: [
           IconButton(  
             icon: const Icon(Icons.home),
-            onPressed: () => Navigator.popUntil(context, ModalRoute.withName('/home')),
+            onPressed: () => Navigator.of(context).popUntil((route) => !Navigator.of(context).canPop()),
           )
         ],
       ),
@@ -59,81 +60,80 @@ class _StreakGameState extends State<StreakGame> {
               color: Theme.of(context).colorScheme.primary,
               borderRadius: BorderRadius.circular(15),
             ),
-            child: Consumer<QuestionProvider>(  
-              builder: (context, questionProvider, child) {
-                return Column(  
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 20),
+            child: Column(  
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SizedBox(height: 20),
 
-                    Container(  // the question
-                      padding: const EdgeInsets.all(10),
-                      child: Text(questions.last.question, style: const TextStyle(fontSize: 20, color: Colors.white)),
-                    ),
-                     
-                    const SizedBox(height: 20),
+                Container(  // the question
+                  padding: const EdgeInsets.all(10),
+                  child: Text(questions.last.question, style: const TextStyle(fontSize: 20, color: Colors.white)),
+                ),
+                  
+                const SizedBox(height: 20),
 
-                    SizedBox(  // the list of possible answers
-                      height: 250,
-                      child: ListView.builder(  
-                        padding: const EdgeInsets.all(5),
-                        itemCount: questions.last.allAnswers.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return _createListElement(context, questions.last.allAnswers[index], index, questions.last);
-                        },
-                      ),
-                    ),
+                SizedBox(  // the list of possible answers
+                  height: 250,
+                  child: ListView.builder(  
+                    padding: const EdgeInsets.all(5),
+                    itemCount: questions.last.allAnswers.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return _createListElement(context, questions.last.allAnswers[index], index, questions.last);
+                    },
+                  ),
+                ),
 
-                    const SizedBox(height: 10),
+                const SizedBox(height: 10),
 
-                    ElevatedButton(  // the next button
-                      onPressed: selected ? () {
-                        if(currentA == questions.last.correctAnswer) {
-                          setState(() { 
-                            score += 1;
-                            submitted = true;
-                            correct = true;
-                            selected = false;
-                          });
-                          Timer(const Duration(seconds: 1), () {
-                            setState(() {
-                              questions.removeLast();
-                              submitted = false;
-                              if(questions.isEmpty) {
-                                Navigator.push( 
-                                  context,
-                                  MaterialPageRoute(builder: (context) => ScorePage(score))
-                                );
-                              }
-                            });
-                          });
-
-                          
-                        } else {
-                          setState(() {
-                            correct = false;
-                            submitted = true;
-                            selected = false;
-                          });
-
-                          Timer(const Duration(seconds: 1), () {
-                            Navigator.push(
+                ElevatedButton(  // the next button
+                  onPressed: selected ? () {
+                    if(currentA == questions.last.correctAnswer) {
+                      setState(() { 
+                        score += 1;
+                        submitted = true;
+                        correct = true;
+                        selected = false;
+                      });
+                      Timer(const Duration(seconds: 1), () {
+                        setState(() {
+                          questions.removeLast();
+                          submitted = false;
+                          if(questions.isEmpty) {
+                            final scoreProvider = Provider.of<ScoreProvider>(context, listen: false);
+                            scoreProvider.updateStreakHighscore(newScore: score);
+                            Navigator.push( 
                               context,
-                              MaterialPageRoute(builder: (context) => ScorePage(score))
+                              MaterialPageRoute(builder: (context) => ScorePage(score, 'streak'))
                             );
-                          });
-                          
-                        }
-                      } : null,
-                      child: const Text('Next', style: TextStyle(fontSize: 20))
-                    ),
+                          }
+                        });
+                      });
 
-                    const SizedBox(height: 20)
-                  ],
-                );
-              }
+                      
+                    } else {
+                      setState(() {
+                        correct = false;
+                        submitted = true;
+                        selected = false;
+                      });
+
+                      Timer(const Duration(seconds: 1), () {
+                        final scoreProvider = Provider.of<ScoreProvider>(context, listen: false);
+                        scoreProvider.updateStreakHighscore(newScore: score);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => ScorePage(score, 'streak'))
+                        );
+                      });
+                      
+                    }
+                  } : null,
+                  child: const Text('Next', style: TextStyle(fontSize: 20))
+                ),
+
+                const SizedBox(height: 20)
+              ],
             )
-            
           )
         ],
       )
