@@ -1,3 +1,4 @@
+import 'package:final_project/helpers/question_retriever.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/models/category.dart';
 import 'package:final_project/views/loading_screen.dart';
@@ -96,6 +97,11 @@ class _CategoriesPageState extends State<CategoriesPage> {
                   ? () {
                       final category = categories.firstWhere(
                           (cat) => cat['name'] == selectedCategory)['value'];
+
+                      // Pressing the button signals the start of a new game, so
+                      // we want to allow previously seen questions to appear
+                      resetQuestionRetrieverToken();
+
                       Navigator.push(
                         context,
                         MaterialPageRoute(
