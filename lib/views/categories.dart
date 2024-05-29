@@ -9,7 +9,7 @@ class CategoriesPage extends StatefulWidget {
   const CategoriesPage(this.gameMode, {super.key});
 
   @override
-  _CategoriesPageState createState() => _CategoriesPageState();
+  State<CategoriesPage> createState() => _CategoriesPageState();
 }
 
 class _CategoriesPageState extends State<CategoriesPage> {
@@ -35,7 +35,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
           style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
         ),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -46,7 +46,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text(
-              'Select a category to start the game:',
+              'Select a category:',
               style: TextStyle(fontSize: 18),
             ),
             const SizedBox(height: 20),
@@ -101,8 +101,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                           builder: (context) => LoadingScreen(
                             category,
                             QuestionType.multiple,
-                            widget.gameMode,
-                            0,
+                            widget.gameMode
                           ),
                         ),
                       );
