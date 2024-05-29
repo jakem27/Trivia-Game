@@ -41,7 +41,6 @@ class _MainScreenState extends State<MainScreen> {
           Padding(padding: EdgeInsets.only(top: 100)),
           GestureDetector(
             onTap: () async {
-              scoreProvider.updateSpeedHighscore(newScore: 10);
               final result = await Navigator.push(
                 context,
                 MaterialPageRoute(
