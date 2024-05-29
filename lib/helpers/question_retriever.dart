@@ -69,11 +69,10 @@ class QuestionRetriever {
   /// successful). Will wait and requery when rate limit encountered. On non-
   /// rate-limit error, will set the provider question list to empty and will
   /// reset the token.
-  /// Returns: true if question querying and parsing was successful, false
-  /// otherwise
-  Future<bool> fetchAndUpdateQuestions() async {
+  /// Throws: Exception if API calling encountered non-rate-limit error. This
+  /// should be caught and handled the loading screen that calls this method.
+  fetchAndUpdateQuestions() async {
     var client = http.Client();
-
     // Append a session token to our query url (either the current token or a
     // new one if it's null)
     if (_token == null) {
@@ -82,12 +81,11 @@ class QuestionRetriever {
       if (_token == null) {
         // We failed at getting a token
         _provider.updateQuestions([]);
-        return false;
+        return Future.error(Exception('Failed API call (unable to get token)'));
       }
     }
     final String urlWithToken = '$_queryUrl&token=$_token';
 
-    print(urlWithToken);
     try {
       // Send query and get response
       var response = await client.get(Uri.parse(urlWithToken));
@@ -95,7 +93,6 @@ class QuestionRetriever {
           jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
 
       final int responseCode = responseMap['response_code'];
-      print('Trivia API response (query): ${lookupCode(responseCode)}');
 
       // Check for rate limit response code - if so, wait then try query again
       if (responseCode == _rateLimitCode) {
@@ -104,18 +101,18 @@ class QuestionRetriever {
       } else if (responseCode != _successCode) {
         resetQuestionRetrieverToken();
         _provider.updateQuestions([]);
-        return false;
+        return Future.error(Exception('Failed API call'));
       }
 
       // Parse json to quiz questions and update provider's question list (which
       // also notifies listeners)
       _provider.updateQuestions(_parseQuestions(responseMap));
-      return true;
+      //return true;
     } catch (_) {
       // Reset token and empty the provider's question list on failure.
       resetQuestionRetrieverToken();
       _provider.updateQuestions([]);
-      return false;
+      return Future.error(Exception('Failed API call'));
     } finally {
       client.close();
     }
@@ -133,7 +130,6 @@ class QuestionRetriever {
           jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
 
       final int responseCode = responseMap['response_code'];
-      print('Trivia API response (token): ${lookupCode(responseCode)}');
 
       // The API is unclear as to whether fetching tokens is rate limited. It
       // appears to not be (at least there's no 5 second wait), but still check

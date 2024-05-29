@@ -31,10 +31,13 @@ class ScorePage extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(0.0, 50.0, 0.0, 100.0),
                   child: Text(
-                    'You got $score questions correct!',
+                    'You got $score question${score == 1 ? '' : 's'} correct!',
                     semanticsLabel:
-                        'Game over. You got $score questions correct!',
-                    style: const TextStyle(fontSize: 15.0),
+                        'Game over. You got $score question${score == 1 ? '' : 's'} correct!',
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
+                        fontSize: 25.0,
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -50,11 +53,13 @@ class ScorePage extends StatelessWidget {
                         elevation: 20.0),
                     child: const Text(
                       'Return home',
+                      semanticsLabel:
+                          'Click this button to go back to the main screen. Your progress has been saved!',
                       style: TextStyle(fontSize: 20.0),
                     ),
                     onPressed: () =>
-                        // Keep popping views until /home is reached (this assumes
-                        // /home is beneath the current view on the nav stack)
+                        // Keep popping views until home is reached (this assumes
+                        // home is on the bottom of the nav stack)
                         Navigator.of(context).popUntil(
                             (route) => !Navigator.of(context).canPop())),
               ),

@@ -7,8 +7,10 @@ import 'package:final_project/providers/score_provider.dart';
 import 'package:final_project/views/profile_page.dart';
 
 class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+
   @override
-  _MainScreenState createState() => _MainScreenState();
+  State<MainScreen> createState() => _MainScreenState();
 }
 
 class _MainScreenState extends State<MainScreen> {
@@ -26,32 +28,36 @@ class _MainScreenState extends State<MainScreen> {
       appBar: AppBar(
         title: Center(
           child: Padding(
-            padding: EdgeInsets.only(top: 50, bottom: 30),
+            padding: const EdgeInsets.only(top: 50, bottom: 30),
             child: Text(
               'Trivia App',
+              semanticsLabel:
+                  'Name of the App: Trivia App, an app designed to sharpen your general knowledge and pass time playing a quiz!',
               textAlign: TextAlign.center,
               style: GoogleFonts.pressStart2p(
-                  textStyle: TextStyle(color: Colors.deepPurple, fontSize: 25)),
+                  textStyle:
+                      const TextStyle(color: Colors.deepPurple, fontSize: 30)),
             ),
           ),
         ),
       ),
       body: Column(
         children: <Widget>[
-          Padding(padding: EdgeInsets.only(top: 100)),
+          const Padding(padding: EdgeInsets.only(top: 100)),
           GestureDetector(
             onTap: () async {
               final result = await Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => ProfilePage(
+                  builder: (context) => const ProfilePage(
                     width: 400,
                     height: 400,
                   ),
                 ),
               );
               if (result == true) {
-                setState(() {}); // This will rebuild the UI
+                setState(
+                    () {}); // This will rebuild the UI so that the image is updated
               }
             },
             child: Container(
@@ -62,52 +68,67 @@ class _MainScreenState extends State<MainScreen> {
                     color: Colors.deepPurpleAccent.withOpacity(0.4),
                     spreadRadius: 7,
                     blurRadius: 15,
-                    offset: Offset(0, 3), // changes position of shadow
+                    offset: const Offset(0, 3), // changes position of shadow
                   ),
                 ],
               ),
-              child: CircleAvatar(
-                radius: 100,
-                backgroundImage: profilePicProvider.profilePic != null
-                    ? MemoryImage(profilePicProvider.profilePic!)
-                    : AssetImage('lib/assets/SampleImage2.png')
-                        as ImageProvider,
+              child: Semantics(
+                label:
+                    'This is your profile photo. Tap this button to draw a new profile photo!',
+                child: CircleAvatar(
+                  radius: 100,
+                  backgroundImage: profilePicProvider.profilePic != null
+                      ? MemoryImage(profilePicProvider.profilePic!)
+                      : const AssetImage('lib/assets/SampleImage2.png')
+                          as ImageProvider,
+                ),
               ),
             ),
           ),
-          Padding(padding: EdgeInsets.only(bottom: 35)),
+          const Padding(padding: EdgeInsets.only(bottom: 35)),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.graphic_eq_outlined),
-              Padding(padding: EdgeInsets.only(right: 10)),
+              const Icon(
+                Icons.graphic_eq_outlined,
+                semanticLabel: 'An icon to denote your Streak Round high score',
+              ),
+              const Padding(padding: EdgeInsets.only(right: 10)),
               Text(
                 'Longest Streak: ${scoreProvider.streakHighscore}',
-                style: TextStyle(fontSize: 18),
+                style: const TextStyle(fontSize: 18),
+                semanticsLabel:
+                    'Your Longest Streak, that is, your streak round high score, is ${scoreProvider.streakHighscore}',
               ),
             ],
           ),
-          Padding(padding: EdgeInsets.only(bottom: 20)),
+          const Padding(padding: EdgeInsets.only(bottom: 20)),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.alarm),
-              Padding(padding: EdgeInsets.only(right: 10)),
+              const Icon(
+                Icons.alarm,
+                semanticLabel:
+                    'A clock icon to denote your Timed Round high score',
+              ),
+              const Padding(padding: EdgeInsets.only(right: 10)),
               Text(
                 'Timed High Score: ${scoreProvider.speedHighscore}',
-                style: TextStyle(fontSize: 18),
+                style: const TextStyle(fontSize: 18),
+                semanticsLabel:
+                    'Your Timed round high score is ${scoreProvider.speedHighscore}',
               ),
             ],
           ),
-          Padding(padding: EdgeInsets.only(bottom: 50)),
-          Container(
+          const Padding(padding: EdgeInsets.only(bottom: 50)),
+          SizedBox(
             width: 235,
             child: ElevatedButton(
               onPressed: () {
                 Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => CategoriesPage('streak')));
+                        builder: (context) => const CategoriesPage('streak')));
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.deepPurple,
@@ -116,8 +137,8 @@ class _MainScreenState extends State<MainScreen> {
                 ),
                 elevation: 15.0,
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(15.0),
+              child: const Padding(
+                padding: EdgeInsets.all(15.0),
                 child: Row(children: [
                   Icon(
                     Icons.graphic_eq,
@@ -127,20 +148,22 @@ class _MainScreenState extends State<MainScreen> {
                   Text(
                     'Streak Round',
                     style: TextStyle(fontSize: 20, color: Colors.white),
+                    semanticsLabel:
+                        'Click this button to play the Streak Game. In this game mode, the game will continue asking you questions until you get a question wrong!',
                   ),
                 ]),
               ),
             ),
           ),
-          Padding(padding: EdgeInsets.only(bottom: 30)),
-          Container(
+          const Padding(padding: EdgeInsets.only(bottom: 30)),
+          SizedBox(
             width: 235,
             child: ElevatedButton(
               onPressed: () {
                 Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => CategoriesPage('timed')));
+                        builder: (context) => const CategoriesPage('timed')));
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.deepPurple,
@@ -149,8 +172,8 @@ class _MainScreenState extends State<MainScreen> {
                 ),
                 elevation: 15.0,
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(15.0),
+              child: const Padding(
+                padding: EdgeInsets.all(15.0),
                 child: Row(children: [
                   Icon(
                     Icons.alarm,
@@ -160,6 +183,8 @@ class _MainScreenState extends State<MainScreen> {
                   Text(
                     'Speed Round',
                     style: TextStyle(fontSize: 20, color: Colors.white),
+                    semanticsLabel:
+                        'Click this button to play the Speed or Timed Round. In this game mode, you will have 60 seconds to answer as many questions as you can!',
                   ),
                 ]),
               ),

@@ -14,13 +14,13 @@ class ProfilePage extends StatefulWidget {
   final double height;
 
   const ProfilePage({
-    Key? key,
+    super.key,
     required this.width,
     required this.height,
-  }) : super(key: key);
+  });
 
   @override
-  _ProfilePageState createState() => _ProfilePageState();
+  State<ProfilePage> createState() => _ProfilePageState();
 }
 
 class _ProfilePageState extends State<ProfilePage> {
@@ -38,7 +38,8 @@ class _ProfilePageState extends State<ProfilePage> {
       appBar: AppBar(
         title: const Text(
           'Profile',
-          semanticsLabel: 'This is a Drawing App',
+          semanticsLabel:
+              'This is a screen where you can draw your profile picture. Hit the save button in the top right corner to exit anytime',
         ),
         actions: <Widget>[
           Semantics(
@@ -47,7 +48,7 @@ class _ProfilePageState extends State<ProfilePage> {
               onPressed: () => drawingProvider.clear(),
               icon: const Icon(
                 Icons.close,
-                semanticLabel: 'Close Button',
+                semanticLabel: 'Clear Button',
               ),
             ),
           ),
@@ -72,7 +73,10 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.save),
+            icon: const Icon(
+              Icons.save,
+              semanticLabel: 'Save and back button',
+            ),
             onPressed: () async {
               await _captureAndSaveDrawing(profilePicProvider);
               Navigator.pop(
