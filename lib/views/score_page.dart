@@ -53,6 +53,8 @@ class ScorePage extends StatelessWidget {
                         elevation: 20.0),
                     child: const Text(
                       'Return home',
+                      semanticsLabel:
+                          'Click this button to go back to the main screen. Your progress has been saved!',
                       style: TextStyle(fontSize: 20.0),
                     ),
                     onPressed: () =>
