@@ -103,7 +103,7 @@ class _StreakGameState extends State<StreakGame> {
                             scoreProvider.updateStreakHighscore(newScore: score);
                             Navigator.push( 
                               context,
-                              MaterialPageRoute(builder: (context) => ScorePage(score, 'streak'))
+                              MaterialPageRoute(builder: (context) => ScorePage(score))
                             );
                           }
                         });
@@ -122,7 +122,7 @@ class _StreakGameState extends State<StreakGame> {
                         scoreProvider.updateStreakHighscore(newScore: score);
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => ScorePage(score, 'streak'))
+                          MaterialPageRoute(builder: (context) => ScorePage(score))
                         );
                       });
                       

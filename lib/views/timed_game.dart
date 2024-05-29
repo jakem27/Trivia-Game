@@ -44,7 +44,7 @@ class _TimedGameState extends State<TimedGame> {
         scoreProvider.updateSpeedHighscore(newScore: score);
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => ScorePage(score, 'timed'))
+          MaterialPageRoute(builder: (context) => ScorePage(score))
         );
       }
     });
@@ -162,7 +162,7 @@ class _TimedGameState extends State<TimedGame> {
                           scoreProvider.updateSpeedHighscore(newScore: score);
                           Navigator.push( 
                             context,
-                            MaterialPageRoute(builder: (context) => ScorePage(score, 'timed'))
+                            MaterialPageRoute(builder: (context) => ScorePage(score))
                           );
                         }
                       });
