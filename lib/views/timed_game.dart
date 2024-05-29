@@ -1,6 +1,5 @@
 import 'package:final_project/models/category.dart';
 import 'package:final_project/models/question_type.dart';
-import 'package:final_project/views/loading_screen.dart';
 import 'package:final_project/views/score_page.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/models/quiz_question.dart';
@@ -11,9 +10,8 @@ import 'dart:async';
 class TimedGame extends StatefulWidget {
   final QuestionCategory category;
   final QuestionType type;
-  final int initScore;
 
-  const TimedGame(this.category, this.type, this.initScore, {super.key});
+  const TimedGame(this.category, this.type, {super.key});
 
   @override  
   State<TimedGame> createState() => _TimedGameState();
@@ -32,7 +30,6 @@ class _TimedGameState extends State<TimedGame> {
   @override  
   void initState() {
     super.initState();
-    score = widget.initScore;
     final singleUseQuestionProvider = Provider.of<QuestionProvider>(context, listen: false);
     questions = singleUseQuestionProvider.questions;
 
@@ -88,13 +85,13 @@ class _TimedGameState extends State<TimedGame> {
                     maxWidth: 75,
                   ),
                   child: Center( 
-                    child: Text('$time', style: const TextStyle(fontSize: 35, fontWeight: FontWeight.bold, color: Color.fromARGB(255, 255, 215, 0)))
+                    child: Text('$time', style: const TextStyle(fontSize: 35, fontWeight: FontWeight.bold, color: Colors.white))
                   ),
                 ),
 
                 const Spacer(flex: 1),
 
-                Text('Score: $score', style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+                Text('Score: $score', style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary)),
 
                 const Spacer(flex: 2)
               ]
@@ -118,7 +115,7 @@ class _TimedGameState extends State<TimedGame> {
 
                     Container(  // the question
                       padding: const EdgeInsets.all(10),
-                      child: Text(questions.last.question, style: const TextStyle(fontSize: 20, color: Color.fromARGB(255, 255, 215, 0))),
+                      child: Text(questions.last.question, style: const TextStyle(fontSize: 20, color: Colors.white)),
                     ),
                      
                     const SizedBox(height: 20),
@@ -159,11 +156,11 @@ class _TimedGameState extends State<TimedGame> {
                             questions.removeLast();
                             submitted = false;
                             if(questions.isEmpty) {
+                              questionTimer.cancel();
                               Navigator.push( 
                                 context,
-                                MaterialPageRoute(builder: (context) => LoadingScreen(widget.category, widget.type, 'timed', score))
+                                MaterialPageRoute(builder: (context) => ScorePage(score))
                               );
-                              questions = questionProvider.questions;
                             }
                           });
                         });

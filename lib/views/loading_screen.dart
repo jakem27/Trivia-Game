@@ -11,27 +11,29 @@ class LoadingScreen extends StatelessWidget {
   final QuestionCategory category;
   final QuestionType type;
   final String gameMode;
-  final int score;
 
-  const LoadingScreen(this.category, this.type, this.gameMode, this.score, {super.key});
+  const LoadingScreen(this.category, this.type, this.gameMode, {super.key});
 
   Future<void> _fetchQuestions(BuildContext context) async {
 
     final singleUseQuestionProvider = Provider.of<QuestionProvider>(context, listen: false);
-    QuestionRetriever querier = QuestionRetriever(singleUseQuestionProvider, amount: 20, category: category, type: type);
+    QuestionRetriever querier = QuestionRetriever(singleUseQuestionProvider, amount: 50, category: category, type: type);
     await querier.fetchAndUpdateQuestions();
 
-    if(gameMode == 'streak') {
-      Navigator.push(  
-        context,
-        MaterialPageRoute(builder: (context) => StreakGame(category, type, score))
-      );
-    } else if(gameMode == 'timed') {
-      Navigator.push(  
-        context,
-        MaterialPageRoute(builder: (context) => TimedGame(category, type, score))
-      );
+    if(context.mounted) {
+      if(gameMode == 'streak') {
+        Navigator.push(  
+          context,
+          MaterialPageRoute(builder: (context) => StreakGame(category, type))
+        );
+      } else if(gameMode == 'timed') {
+        Navigator.push(  
+          context,
+          MaterialPageRoute(builder: (context) => TimedGame(category, type))
+        );
+      }
     }
+    
     
   }
 

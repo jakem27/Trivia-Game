@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+import 'package:final_project/models/category.dart';
+import 'package:final_project/views/loading_screen.dart';
+import 'package:final_project/models/question_type.dart';
+
+class CategoriesPage extends StatefulWidget {
+  final String gameMode;
+
+  const CategoriesPage(this.gameMode, {super.key});
+
+  @override
+  State<CategoriesPage> createState() => _CategoriesPageState();
+}
+
+class _CategoriesPageState extends State<CategoriesPage> {
+  String? selectedCategory;
+
+  final List<Map<String, dynamic>> categories = [
+    {'name': 'Animals', 'value': QuestionCategory.animals},
+    {'name': 'Books', 'value': QuestionCategory.books},
+    {'name': 'Film', 'value': QuestionCategory.movies},
+    {'name': 'Music', 'value': QuestionCategory.music},
+    {'name': 'General Knowledge', 'value': QuestionCategory.general},
+    {'name': 'Geography', 'value': QuestionCategory.geography},
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        centerTitle: true,
+        title: Text(
+          'Choose Category',
+          style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+        ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              'Select a category:',
+              style: TextStyle(fontSize: 18),
+            ),
+            const SizedBox(height: 20),
+            Expanded(
+              child: GridView.builder(
+                padding: const EdgeInsets.all(16.0),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 16.0,
+                  mainAxisSpacing: 16.0,
+                ),
+                itemCount: categories.length,
+                itemBuilder: (context, index) {
+                  final category = categories[index];
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        selectedCategory = category['name'];
+                      });
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: selectedCategory == category['name']
+                            ? Colors.deepPurpleAccent
+                            : Colors.deepPurple,
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
+                      child: Center(
+                        child: Text(
+                          category['name'],
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 18.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: selectedCategory != null
+                  ? () {
+                      final category = categories.firstWhere((cat) => cat['name'] == selectedCategory)['value'];
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => LoadingScreen(
+                            category,
+                            QuestionType.multiple,
+                            widget.gameMode
+                          ),
+                        ),
+                      );
+                    }
+                  : null,
+              child: const Text('Start Game'),
+            ),
+            const SizedBox(height: 20),
+          ],
+        ),
+      ),
+    );
+  }
+}

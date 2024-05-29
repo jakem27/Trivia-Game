@@ -1,6 +1,5 @@
 import 'package:final_project/models/category.dart';
 import 'package:final_project/models/question_type.dart';
-import 'package:final_project/views/loading_screen.dart';
 import 'package:final_project/views/score_page.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/models/quiz_question.dart';
@@ -12,9 +11,8 @@ import 'dart:async';
 class StreakGame extends StatefulWidget {
   final QuestionCategory category;
   final QuestionType type;
-  final int initScore;
 
-  const StreakGame(this.category, this.type, this.initScore, {super.key});
+  const StreakGame(this.category, this.type, {super.key});
 
   @override
   State<StreakGame> createState() => _StreakGameState();
@@ -31,7 +29,6 @@ class _StreakGameState extends State<StreakGame> {
   @override  
   void initState() {
     super.initState();
-    score = widget.initScore;
     final singleUseQuestionProvider = Provider.of<QuestionProvider>(context, listen: false);
     questions = singleUseQuestionProvider.questions;
   }
@@ -54,7 +51,7 @@ class _StreakGameState extends State<StreakGame> {
       body: Column(  
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('Score: $score', style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+          Text('Score: $score', style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary)),
           const SizedBox(height: 60),
           Container(  
             margin: const EdgeInsets.all(10),
@@ -71,7 +68,7 @@ class _StreakGameState extends State<StreakGame> {
 
                     Container(  // the question
                       padding: const EdgeInsets.all(10),
-                      child: Text(questions.last.question, style: const TextStyle(fontSize: 20, color: Color.fromARGB(255, 255, 215, 0))),
+                      child: Text(questions.last.question, style: const TextStyle(fontSize: 20, color: Colors.white)),
                     ),
                      
                     const SizedBox(height: 20),
@@ -105,9 +102,8 @@ class _StreakGameState extends State<StreakGame> {
                               if(questions.isEmpty) {
                                 Navigator.push( 
                                   context,
-                                  MaterialPageRoute(builder: (context) => LoadingScreen(widget.category, widget.type, 'streak', score))
+                                  MaterialPageRoute(builder: (context) => ScorePage(score))
                                 );
-                                questions = questionProvider.questions;
                               }
                             });
                           });
@@ -120,7 +116,7 @@ class _StreakGameState extends State<StreakGame> {
                             selected = false;
                           });
 
-                          Timer(const Duration(seconds: 3), () {
+                          Timer(const Duration(seconds: 1), () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(builder: (context) => ScorePage(score))
