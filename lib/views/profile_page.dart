@@ -1,25 +1,23 @@
 import 'dart:ui';
-
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:final_project/providers/drawing_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'dart:typed_data';
+import 'package:final_project/providers/profile_pic_provider.dart';
 import 'package:final_project/views/palette.dart';
 import 'package:final_project/views/draw_area.dart';
-import 'dart:typed_data';
-import 'dart:io';
-import 'package:path_provider/path_provider.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter/rendering.dart';
 
 class ProfilePage extends StatefulWidget {
   final double width;
   final double height;
 
   const ProfilePage({
-    super.key,
+    Key? key,
     required this.width,
     required this.height,
-  });
+  }) : super(key: key);
 
   @override
   _ProfilePageState createState() => _ProfilePageState();
@@ -30,6 +28,9 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final profilePicProvider =
+        Provider.of<ProfilePicProvider>(context, listen: false);
+
     final drawingProvider =
         Provider.of<DrawingProvider>(context, listen: false);
 
@@ -73,7 +74,7 @@ class _ProfilePageState extends State<ProfilePage> {
           IconButton(
             icon: const Icon(Icons.save),
             onPressed: () async {
-              await _captureAndSaveDrawing();
+              await _captureAndSaveDrawing(profilePicProvider);
               Navigator.pop(
                   context, true); // return true to indicate the image is saved
             },
@@ -92,7 +93,8 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Future<void> _captureAndSaveDrawing() async {
+  Future<void> _captureAndSaveDrawing(
+      ProfilePicProvider profilePicProvider) async {
     try {
       RenderRepaintBoundary boundary = _globalKey.currentContext!
           .findRenderObject() as RenderRepaintBoundary;
@@ -100,13 +102,10 @@ class _ProfilePageState extends State<ProfilePage> {
       ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
       Uint8List pngBytes = byteData!.buffer.asUint8List();
 
-      final directory = await getApplicationDocumentsDirectory();
-      final path = '${directory.path}/profile_pic.png';
-      final imgFile = File(path);
-      await imgFile.writeAsBytes(pngBytes);
-      debugPrint('Image saved to $path');
+      profilePicProvider.updateProfilePic(newImage: pngBytes);
+      debugPrint('Image saved to provider');
     } catch (e) {
-      debugPrint('Error capturing and saving drawing: $e');
+      debugPrint('Error saving image: $e');
     }
   }
 }
