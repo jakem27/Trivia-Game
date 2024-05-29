@@ -40,22 +40,23 @@ class ScorePage extends StatelessWidget {
               ),
               MergeSemantics(
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                      foregroundColor: Theme.of(context).colorScheme.onPrimary,
-                      backgroundColor: Theme.of(context).colorScheme.primary,
-                      // overlayColor: Colors.amber, // COMMENTED CUZ THIS WAS THROWING ERRORS.
-                      minimumSize: const Size.fromRadius(100.0),
-                      shadowColor: Colors.amber,
-                      elevation: 20.0),
-                  child: const Text(
-                    'Return home',
-                    style: TextStyle(fontSize: 20.0),
-                  ),
-                  onPressed: () =>
-                      // Keep popping views until /home is reached (this assumes
-                      // /home is beneath the current view on the nav stack)
-                      Navigator.popUntil(context, ModalRoute.withName('/home')),
-                ),
+                    style: ElevatedButton.styleFrom(
+                        foregroundColor:
+                            Theme.of(context).colorScheme.onPrimary,
+                        backgroundColor: Theme.of(context).colorScheme.primary,
+                        // overlayColor: Colors.amber, // COMMENTED CUZ THIS WAS THROWING ERRORS.
+                        minimumSize: const Size.fromRadius(100.0),
+                        shadowColor: Colors.amber,
+                        elevation: 20.0),
+                    child: const Text(
+                      'Return home',
+                      style: TextStyle(fontSize: 20.0),
+                    ),
+                    onPressed: () =>
+                        // Keep popping views until /home is reached (this assumes
+                        // /home is beneath the current view on the nav stack)
+                        Navigator.of(context).popUntil(
+                            (route) => !Navigator.of(context).canPop())),
               ),
             ],
           ),

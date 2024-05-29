@@ -27,143 +27,160 @@ class _StreakGameState extends State<StreakGame> {
   bool correct = false;
   late List<QuizQuestion> questions;
 
-  @override  
+  @override
   void initState() {
     super.initState();
-    final singleUseQuestionProvider = Provider.of<QuestionProvider>(context, listen: false);
+    final singleUseQuestionProvider =
+        Provider.of<QuestionProvider>(context, listen: false);
     questions = singleUseQuestionProvider.questions;
   }
 
-  @override  
+  @override
   Widget build(BuildContext context) {
-    return Scaffold( 
-      appBar: AppBar(  
-        automaticallyImplyLeading: false,
-        centerTitle: true,
-        title: const Text('Streak Round'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        actions: [
-          IconButton(  
-            icon: const Icon(Icons.home),
-            onPressed: () => Navigator.of(context).popUntil((route) => !Navigator.of(context).canPop()),
-          )
-        ],
-      ),
-      body: Column(  
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text('Score: $score', style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary)),
-          const SizedBox(height: 60),
-          Container(  
-            margin: const EdgeInsets.all(10),
-            decoration: BoxDecoration( 
-              color: Theme.of(context).colorScheme.primary,
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: Column(  
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const SizedBox(height: 20),
-
-                Container(  // the question
-                  padding: const EdgeInsets.all(10),
-                  child: Text(questions.last.question, style: const TextStyle(fontSize: 20, color: Colors.white)),
-                ),
-                  
-                const SizedBox(height: 20),
-
-                SizedBox(  // the list of possible answers
-                  height: 250,
-                  child: ListView.builder(  
-                    padding: const EdgeInsets.all(5),
-                    itemCount: questions.last.allAnswers.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return _createListElement(context, questions.last.allAnswers[index], index, questions.last);
-                    },
-                  ),
-                ),
-
-                const SizedBox(height: 10),
-
-                ElevatedButton(  // the next button
-                  onPressed: selected ? () {
-                    if(currentA == questions.last.correctAnswer) {
-                      setState(() { 
-                        score += 1;
-                        submitted = true;
-                        correct = true;
-                        selected = false;
-                      });
-                      Timer(const Duration(seconds: 1), () {
-                        setState(() {
-                          questions.removeLast();
-                          submitted = false;
-                          if(questions.isEmpty) {
-                            final scoreProvider = Provider.of<ScoreProvider>(context, listen: false);
-                            scoreProvider.updateStreakHighscore(newScore: score);
-                            Navigator.push( 
-                              context,
-                              MaterialPageRoute(builder: (context) => ScorePage(score, 'streak'))
-                            );
-                          }
-                        });
-                      });
-
-                      
-                    } else {
-                      setState(() {
-                        correct = false;
-                        submitted = true;
-                        selected = false;
-                      });
-
-                      Timer(const Duration(seconds: 1), () {
-                        final scoreProvider = Provider.of<ScoreProvider>(context, listen: false);
-                        scoreProvider.updateStreakHighscore(newScore: score);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => ScorePage(score, 'streak'))
-                        );
-                      });
-                      
-                    }
-                  } : null,
-                  child: const Text('Next', style: TextStyle(fontSize: 20))
-                ),
-
-                const SizedBox(height: 20)
-              ],
+    return Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          centerTitle: true,
+          title: const Text('Streak Round'),
+          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.home),
+              onPressed: () => Navigator.of(context)
+                  .popUntil((route) => !Navigator.of(context).canPop()),
             )
-          )
-        ],
-      )
-    );
+          ],
+        ),
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('Score: $score',
+                style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.primary)),
+            const SizedBox(height: 60),
+            Container(
+                margin: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary,
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 20),
+                    Container(
+                      // the question
+                      padding: const EdgeInsets.all(10),
+                      child: Text(questions.last.question,
+                          style: const TextStyle(
+                              fontSize: 20, color: Colors.white)),
+                    ),
+                    const SizedBox(height: 20),
+                    SizedBox(
+                      // the list of possible answers
+                      height: 250,
+                      child: ListView.builder(
+                        padding: const EdgeInsets.all(5),
+                        itemCount: questions.last.allAnswers.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return _createListElement(
+                              context,
+                              questions.last.allAnswers[index],
+                              index,
+                              questions.last);
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ElevatedButton(
+                        // the next button
+                        onPressed: selected
+                            ? () {
+                                if (currentA == questions.last.correctAnswer) {
+                                  setState(() {
+                                    score += 1;
+                                    submitted = true;
+                                    correct = true;
+                                    selected = false;
+                                  });
+                                  Timer(const Duration(seconds: 1), () {
+                                    setState(() {
+                                      questions.removeLast();
+                                      submitted = false;
+                                      if (questions.isEmpty) {
+                                        final scoreProvider =
+                                            Provider.of<ScoreProvider>(context,
+                                                listen: false);
+                                        scoreProvider.updateStreakHighscore(
+                                            newScore: score);
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    ScorePage(score)));
+                                      }
+                                    });
+                                  });
+                                } else {
+                                  setState(() {
+                                    correct = false;
+                                    submitted = true;
+                                    selected = false;
+                                  });
+
+                                  Timer(const Duration(seconds: 1), () {
+                                    final scoreProvider =
+                                        Provider.of<ScoreProvider>(context,
+                                            listen: false);
+                                    scoreProvider.updateStreakHighscore(
+                                        newScore: score);
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                ScorePage(score)));
+                                  });
+                                }
+                              }
+                            : null,
+                        child:
+                            const Text('Next', style: TextStyle(fontSize: 20))),
+                    const SizedBox(height: 20)
+                  ],
+                ))
+          ],
+        ));
   }
 
-  Widget _createListElement(BuildContext context, String answer, int index, QuizQuestion question) {
-      return Card(  
-        child: ListTile(  
-          title: Text(answer),
-          tileColor: answer == question.correctAnswer && submitted ? Colors.green : Colors.white,
-          textColor: Colors.black,
-          leading: switch (index) {
-            0 => const Icon(Icons.looks_one_rounded),
-            1 => const Icon(Icons.looks_two_rounded),
-            2 => const Icon(Icons.looks_3_rounded),
-            3 => const Icon(Icons.looks_4_rounded),
-            _ => null
-          },
-          onTap: () {
-            setState(() { 
-              currentA = answer;
-              selected = true;
-            });
-          },
-          selected: currentA == answer,
-          selectedColor: Colors.black,
-          selectedTileColor: submitted ? (correct ? Colors.green : Colors.red) : Theme.of(context).colorScheme.inversePrimary, 
-        )
-      );
-    
+  Widget _createListElement(
+      BuildContext context, String answer, int index, QuizQuestion question) {
+    return Card(
+        child: ListTile(
+      title: Text(answer),
+      tileColor: answer == question.correctAnswer && submitted
+          ? Colors.green
+          : Colors.white,
+      textColor: Colors.black,
+      leading: switch (index) {
+        0 => const Icon(Icons.looks_one_rounded),
+        1 => const Icon(Icons.looks_two_rounded),
+        2 => const Icon(Icons.looks_3_rounded),
+        3 => const Icon(Icons.looks_4_rounded),
+        _ => null
+      },
+      onTap: () {
+        setState(() {
+          currentA = answer;
+          selected = true;
+        });
+      },
+      selected: currentA == answer,
+      selectedColor: Colors.black,
+      selectedTileColor: submitted
+          ? (correct ? Colors.green : Colors.red)
+          : Theme.of(context).colorScheme.inversePrimary,
+    ));
   }
 }

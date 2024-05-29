@@ -1,3 +1,4 @@
+import 'package:final_project/views/categories.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:final_project/providers/profile_pic_provider.dart';
@@ -30,7 +31,7 @@ class _MainScreenState extends State<MainScreen> {
               'Trivia App',
               textAlign: TextAlign.center,
               style: GoogleFonts.pressStart2p(
-                  textStyle: TextStyle(color: Colors.purple, fontSize: 25)),
+                  textStyle: TextStyle(color: Colors.deepPurple, fontSize: 25)),
             ),
           ),
         ),
@@ -59,7 +60,7 @@ class _MainScreenState extends State<MainScreen> {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.purple.withOpacity(0.4),
+                    color: Colors.deepPurpleAccent.withOpacity(0.4),
                     spreadRadius: 7,
                     blurRadius: 15,
                     offset: Offset(0, 3), // changes position of shadow
@@ -103,9 +104,14 @@ class _MainScreenState extends State<MainScreen> {
           Container(
             width: 235,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => CategoriesPage('streak')));
+              },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.purple,
+                backgroundColor: Colors.deepPurple,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(25),
                 ),
@@ -131,9 +137,14 @@ class _MainScreenState extends State<MainScreen> {
           Container(
             width: 235,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => CategoriesPage('timed')));
+              },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.purple,
+                backgroundColor: Colors.deepPurple,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(25),
                 ),

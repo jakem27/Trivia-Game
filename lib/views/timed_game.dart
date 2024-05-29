@@ -14,7 +14,7 @@ class TimedGame extends StatefulWidget {
 
   const TimedGame(this.category, this.type, {super.key});
 
-  @override  
+  @override
   State<TimedGame> createState() => _TimedGameState();
 }
 
@@ -28,183 +28,191 @@ class _TimedGameState extends State<TimedGame> {
   late List<QuizQuestion> questions;
   late Timer questionTimer;
 
-  @override  
+  @override
   void initState() {
     super.initState();
-    final singleUseQuestionProvider = Provider.of<QuestionProvider>(context, listen: false);
+    final singleUseQuestionProvider =
+        Provider.of<QuestionProvider>(context, listen: false);
     questions = singleUseQuestionProvider.questions;
 
     questionTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       setState(() {
         time -= 1;
       });
-      if(time == 0) {
+      if (time == 0) {
         timer.cancel();
-        final scoreProvider = Provider.of<ScoreProvider>(context, listen: false);
+        final scoreProvider =
+            Provider.of<ScoreProvider>(context, listen: false);
         scoreProvider.updateSpeedHighscore(newScore: score);
         Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => ScorePage(score, 'timed'))
-        );
+            context, MaterialPageRoute(builder: (context) => ScorePage(score)));
       }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold( 
-      appBar: AppBar(  
-        automaticallyImplyLeading: false,
-        centerTitle: true,
-        title: const Text('Streak Round'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        actions: [
-          IconButton(  
-            icon: const Icon(Icons.home),
-            onPressed: () {
-              questionTimer.cancel();
-              Navigator.of(context).popUntil((route) => !Navigator.of(context).canPop());
-            }
-          )
-        ],
-      ),
-      body: Column(  
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Expanded(  
-            child: Row(  
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Spacer(flex: 2),
-
-                Container(  
-                  decoration: BoxDecoration(  
-                    shape: BoxShape.circle,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  padding: const EdgeInsets.all(10),
-                  constraints: const BoxConstraints(  
-                    maxHeight: 75,
-                    maxWidth: 75,
-                  ),
-                  child: Center( 
-                    child: Text('$time', style: const TextStyle(fontSize: 35, fontWeight: FontWeight.bold, color: Colors.white))
-                  ),
-                ),
-
-                const Spacer(flex: 1),
-
-                Text('Score: $score', style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary)),
-
-                const Spacer(flex: 2)
-              ]
+    return Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          centerTitle: true,
+          title: const Text('Streak Round'),
+          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+          actions: [
+            IconButton(
+                icon: const Icon(Icons.home),
+                onPressed: () {
+                  questionTimer.cancel();
+                  Navigator.of(context)
+                      .popUntil((route) => !Navigator.of(context).canPop());
+                })
+          ],
+        ),
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Spacer(flex: 2),
+                    Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      padding: const EdgeInsets.all(10),
+                      constraints: const BoxConstraints(
+                        maxHeight: 75,
+                        maxWidth: 75,
+                      ),
+                      child: Center(
+                          child: Text('$time',
+                              style: const TextStyle(
+                                  fontSize: 35,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white))),
+                    ),
+                    const Spacer(flex: 1),
+                    Text('Score: $score',
+                        style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.primary)),
+                    const Spacer(flex: 2)
+                  ]),
             ),
-          ),
-          
-          const SizedBox(height: 60),
-
-          Container(  
-            margin: const EdgeInsets.all(10),
-            decoration: BoxDecoration( 
-              color: Theme.of(context).colorScheme.primary,
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: Column(  
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const SizedBox(height: 20),
-
-                Container(  // the question
-                  padding: const EdgeInsets.all(10),
-                  child: Text(questions.last.question, style: const TextStyle(fontSize: 20, color: Colors.white)),
+            const SizedBox(height: 60),
+            Container(
+                margin: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary,
+                  borderRadius: BorderRadius.circular(15),
                 ),
-                  
-                const SizedBox(height: 20),
-
-                SizedBox(  // the list of possible answers
-                  height: 250,
-                  child: ListView.builder(  
-                    padding: const EdgeInsets.all(5),
-                    itemCount: questions.last.allAnswers.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return _createListElement(context, questions.last.allAnswers[index], index, questions.last);
-                    },
-                  ),
-                ),
-
-                const SizedBox(height: 10),
-
-                ElevatedButton(  // the next button
-                  onPressed: selected ? () {
-                    if(currentA == questions.last.correctAnswer) {
-                      setState(() { 
-                        score += 1;
-                        submitted = true;
-                        correct = true;
-                        selected = false;
-                      });
-                      
-                    } else {
-                      setState(() {
-                        //score -= 1;
-                        submitted = true;
-                        correct = false;
-                        selected = false;
-                      });
-                    }
-                    Timer(const Duration(seconds: 1), () {
-                      setState(() {
-                        questions.removeLast();
-                        submitted = false;
-                        if(questions.isEmpty) {
-                          questionTimer.cancel();
-                          final scoreProvider = Provider.of<ScoreProvider>(context, listen: false);
-                          scoreProvider.updateSpeedHighscore(newScore: score);
-                          Navigator.push( 
-                            context,
-                            MaterialPageRoute(builder: (context) => ScorePage(score, 'timed'))
-                          );
-                        }
-                      });
-                    });
-
-                  } : null,
-                  child: const Text('Next', style: TextStyle(fontSize: 20))
-                ),
-
-                const SizedBox(height: 20)
-              ],
-            )
-          )
-        ],
-      )
-    );
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 20),
+                    Container(
+                      // the question
+                      padding: const EdgeInsets.all(10),
+                      child: Text(questions.last.question,
+                          style: const TextStyle(
+                              fontSize: 20, color: Colors.white)),
+                    ),
+                    const SizedBox(height: 20),
+                    SizedBox(
+                      // the list of possible answers
+                      height: 250,
+                      child: ListView.builder(
+                        padding: const EdgeInsets.all(5),
+                        itemCount: questions.last.allAnswers.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return _createListElement(
+                              context,
+                              questions.last.allAnswers[index],
+                              index,
+                              questions.last);
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ElevatedButton(
+                        // the next button
+                        onPressed: selected
+                            ? () {
+                                if (currentA == questions.last.correctAnswer) {
+                                  setState(() {
+                                    score += 1;
+                                    submitted = true;
+                                    correct = true;
+                                    selected = false;
+                                  });
+                                } else {
+                                  setState(() {
+                                    //score -= 1;
+                                    submitted = true;
+                                    correct = false;
+                                    selected = false;
+                                  });
+                                }
+                                Timer(const Duration(seconds: 1), () {
+                                  setState(() {
+                                    questions.removeLast();
+                                    submitted = false;
+                                    if (questions.isEmpty) {
+                                      questionTimer.cancel();
+                                      final scoreProvider =
+                                          Provider.of<ScoreProvider>(context,
+                                              listen: false);
+                                      scoreProvider.updateSpeedHighscore(
+                                          newScore: score);
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  ScorePage(score)));
+                                    }
+                                  });
+                                });
+                              }
+                            : null,
+                        child:
+                            const Text('Next', style: TextStyle(fontSize: 20))),
+                    const SizedBox(height: 20)
+                  ],
+                ))
+          ],
+        ));
   }
 
-  Widget _createListElement(BuildContext context, String answer, int index, QuizQuestion question) {
-      return Card(  
-        child: ListTile(  
-          title: Text(answer),
-          tileColor: answer == question.correctAnswer && submitted ? Colors.green : Colors.white,
-          textColor: Colors.black,
-          leading: switch (index) {
-            0 => const Icon(Icons.looks_one_rounded),
-            1 => const Icon(Icons.looks_two_rounded),
-            2 => const Icon(Icons.looks_3_rounded),
-            3 => const Icon(Icons.looks_4_rounded),
-            _ => null
-          },
-          onTap: () {
-            setState(() { 
-              currentA = answer;
-              selected = true;
-            });
-          },
-          selected: currentA == answer,
-          selectedColor: Colors.black,
-          selectedTileColor: submitted ? (correct ? Colors.green : Colors.red) : Theme.of(context).colorScheme.inversePrimary, 
-        )
-      );
-    
+  Widget _createListElement(
+      BuildContext context, String answer, int index, QuizQuestion question) {
+    return Card(
+        child: ListTile(
+      title: Text(answer),
+      tileColor: answer == question.correctAnswer && submitted
+          ? Colors.green
+          : Colors.white,
+      textColor: Colors.black,
+      leading: switch (index) {
+        0 => const Icon(Icons.looks_one_rounded),
+        1 => const Icon(Icons.looks_two_rounded),
+        2 => const Icon(Icons.looks_3_rounded),
+        3 => const Icon(Icons.looks_4_rounded),
+        _ => null
+      },
+      onTap: () {
+        setState(() {
+          currentA = answer;
+          selected = true;
+        });
+      },
+      selected: currentA == answer,
+      selectedColor: Colors.black,
+      selectedTileColor: submitted
+          ? (correct ? Colors.green : Colors.red)
+          : Theme.of(context).colorScheme.inversePrimary,
+    ));
   }
 }

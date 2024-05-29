@@ -1,3 +1,4 @@
+import 'package:final_project/providers/question_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:final_project/providers/score_provider.dart';
@@ -17,6 +18,7 @@ void main() {
             create: (_) =>
                 DrawingProvider(width: drawAreaWidth, height: drawAreaHeight)),
         ChangeNotifierProvider(create: (_) => ProfilePicProvider()),
+        ChangeNotifierProvider(create: (_) => QuestionProvider()),
       ],
       child: MyApp(),
     ),
@@ -28,6 +30,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: MainScreen(),
+      routes: {
+        '/home': (context) => MainScreen(),
+      },
     );
   }
 }

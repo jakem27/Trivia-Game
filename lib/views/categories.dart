@@ -94,15 +94,13 @@ class _CategoriesPageState extends State<CategoriesPage> {
             ElevatedButton(
               onPressed: selectedCategory != null
                   ? () {
-                      final category = categories.firstWhere((cat) => cat['name'] == selectedCategory)['value'];
+                      final category = categories.firstWhere(
+                          (cat) => cat['name'] == selectedCategory)['value'];
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => LoadingScreen(
-                            category,
-                            QuestionType.multiple,
-                            widget.gameMode
-                          ),
+                              category, QuestionType.multiple, widget.gameMode),
                         ),
                       );
                     }
