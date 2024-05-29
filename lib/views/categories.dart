@@ -1,3 +1,4 @@
+import 'package:final_project/helpers/question_retriever.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/models/category.dart';
 import 'package:final_project/views/loading_screen.dart';
@@ -35,7 +36,12 @@ class _CategoriesPageState extends State<CategoriesPage> {
           style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(
+            Icons.arrow_back,
+            color: Colors.white,
+            semanticLabel:
+                'Back button. This will take you back to the main screen.',
+          ),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -45,10 +51,6 @@ class _CategoriesPageState extends State<CategoriesPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              'Select a category:',
-              style: TextStyle(fontSize: 18),
-            ),
             const SizedBox(height: 20),
             Expanded(
               child: GridView.builder(
@@ -67,22 +69,25 @@ class _CategoriesPageState extends State<CategoriesPage> {
                         selectedCategory = category['name'];
                       });
                     },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: selectedCategory == category['name']
-                            ? Colors.deepPurpleAccent
-                            : Colors.deepPurple,
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
-                      child: Center(
-                        child: Text(
-                          category['name'],
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 18.0,
-                            fontWeight: FontWeight.bold,
+                    child: Semantics(
+                      label: 'Button for the ${category['name']} category',
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: selectedCategory == category['name']
+                              ? Colors.deepPurpleAccent
+                              : Colors.deepPurple,
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        child: Center(
+                          child: Text(
+                            category['name'],
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
                         ),
                       ),
                     ),
@@ -96,6 +101,11 @@ class _CategoriesPageState extends State<CategoriesPage> {
                   ? () {
                       final category = categories.firstWhere(
                           (cat) => cat['name'] == selectedCategory)['value'];
+
+                      // Pressing the button signals the start of a new game, so
+                      // we want to allow previously seen questions to appear
+                      resetQuestionRetrieverToken();
+
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -105,7 +115,24 @@ class _CategoriesPageState extends State<CategoriesPage> {
                       );
                     }
                   : null,
-              child: const Text('Start Game'),
+              style: ElevatedButton.styleFrom(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+                backgroundColor: Colors.deepPurple,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                elevation: 10,
+                textStyle: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              child: const Text(
+                'Start Game',
+                semanticsLabel: 'Start Game button',
+                style: TextStyle(color: Colors.white),
+              ),
             ),
             const SizedBox(height: 20),
           ],

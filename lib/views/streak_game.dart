@@ -41,11 +41,19 @@ class _StreakGameState extends State<StreakGame> {
         appBar: AppBar(
           automaticallyImplyLeading: false,
           centerTitle: true,
-          title: const Text('Streak Round'),
+          title: const Text(
+            'Streak Round',
+            semanticsLabel:
+                'Welcome to the Streak Round. You will be asked questions until you get a question wrong!',
+          ),
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
           actions: [
             IconButton(
-              icon: const Icon(Icons.home),
+              icon: const Icon(
+                Icons.home,
+                semanticLabel:
+                    'Home button. Click on this button to return to the main screen',
+              ),
               onPressed: () => Navigator.of(context)
                   .popUntil((route) => !Navigator.of(context).canPop()),
             )
@@ -55,6 +63,7 @@ class _StreakGameState extends State<StreakGame> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text('Score: $score',
+                semanticsLabel: 'You current score is $score',
                 style: TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.bold,
@@ -74,6 +83,8 @@ class _StreakGameState extends State<StreakGame> {
                       // the question
                       padding: const EdgeInsets.all(10),
                       child: Text(questions.last.question,
+                          semanticsLabel:
+                              'The Question is: ${questions.last.question}',
                           style: const TextStyle(
                               fontSize: 20, color: Colors.white)),
                     ),
@@ -145,8 +156,14 @@ class _StreakGameState extends State<StreakGame> {
                                 }
                               }
                             : null,
-                        child:
-                            const Text('Next', style: TextStyle(fontSize: 20))),
+                        child: Text(
+                          'Next',
+                          style: const TextStyle(fontSize: 20),
+                          semanticsLabel: currentA ==
+                                  questions.last.correctAnswer
+                              ? 'This is the next button. You answer was correct! Proceed to the next question.'
+                              : 'Your answer was wrong. Proceed to the next question',
+                        )),
                     const SizedBox(height: 20)
                   ],
                 ))
@@ -158,7 +175,10 @@ class _StreakGameState extends State<StreakGame> {
       BuildContext context, String answer, int index, QuizQuestion question) {
     return Card(
         child: ListTile(
-      title: Text(answer),
+      title: Text(
+        answer,
+        semanticsLabel: 'Option $index: $answer',
+      ),
       tileColor: answer == question.correctAnswer && submitted
           ? Colors.green
           : Colors.white,

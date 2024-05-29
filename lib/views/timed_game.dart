@@ -56,11 +56,19 @@ class _TimedGameState extends State<TimedGame> {
         appBar: AppBar(
           automaticallyImplyLeading: false,
           centerTitle: true,
-          title: const Text('Streak Round'),
+          title: const Text(
+            'Speed Round',
+            semanticsLabel:
+                'Welcome to the Speed / Timed round. Here, you have 60 seconds to answer as many questions correctly as you can.',
+          ),
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
           actions: [
             IconButton(
-                icon: const Icon(Icons.home),
+                icon: const Icon(
+                  Icons.home,
+                  semanticLabel:
+                      'Home button. Tap this button to return to the main screen. Your porgress will not be saved.',
+                ),
                 onPressed: () {
                   questionTimer.cancel();
                   Navigator.of(context)
@@ -88,6 +96,7 @@ class _TimedGameState extends State<TimedGame> {
                       ),
                       child: Center(
                           child: Text('$time',
+                              semanticsLabel: 'You have $time seconds left',
                               style: const TextStyle(
                                   fontSize: 35,
                                   fontWeight: FontWeight.bold,
@@ -95,6 +104,7 @@ class _TimedGameState extends State<TimedGame> {
                     ),
                     const Spacer(flex: 1),
                     Text('Score: $score',
+                        semanticsLabel: 'Your current score is $score',
                         style: TextStyle(
                             fontSize: 30,
                             fontWeight: FontWeight.bold,
@@ -117,6 +127,8 @@ class _TimedGameState extends State<TimedGame> {
                       // the question
                       padding: const EdgeInsets.all(10),
                       child: Text(questions.last.question,
+                          semanticsLabel:
+                              'The question is: ${questions.last.question}',
                           style: const TextStyle(
                               fontSize: 20, color: Colors.white)),
                     ),
@@ -177,8 +189,14 @@ class _TimedGameState extends State<TimedGame> {
                                 });
                               }
                             : null,
-                        child:
-                            const Text('Next', style: TextStyle(fontSize: 20))),
+                        child: Text(
+                          'Next',
+                          style: const TextStyle(fontSize: 20),
+                          semanticsLabel: currentA ==
+                                  questions.last.correctAnswer
+                              ? 'This is the next button. You answer was correct! Proceed to the next question.'
+                              : 'Your answer was wrong. Proceed to the next question',
+                        )),
                     const SizedBox(height: 20)
                   ],
                 ))
@@ -190,7 +208,10 @@ class _TimedGameState extends State<TimedGame> {
       BuildContext context, String answer, int index, QuizQuestion question) {
     return Card(
         child: ListTile(
-      title: Text(answer),
+      title: Text(
+        answer,
+        semanticsLabel: 'Option $index: $answer',
+      ),
       tileColor: answer == question.correctAnswer && submitted
           ? Colors.green
           : Colors.white,
