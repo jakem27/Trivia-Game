@@ -1,3 +1,4 @@
+/// The 24 question categories defined by the trivia API (plus unknown)
 enum QuestionCategory {
   general,
   books,

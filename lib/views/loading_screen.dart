@@ -1,0 +1,66 @@
+import 'package:final_project/models/category.dart';
+import 'package:final_project/models/question_type.dart';
+import 'package:final_project/views/streak_game.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:final_project/providers/question_provider.dart';
+import 'package:final_project/helpers/question_retriever.dart';
+import 'package:final_project/views/timed_game.dart';
+
+class LoadingScreen extends StatelessWidget {
+  final QuestionCategory category;
+  final QuestionType type;
+  final String gameMode;
+  final int score;
+
+  const LoadingScreen(this.category, this.type, this.gameMode, this.score, {super.key});
+
+  Future<void> _fetchQuestions(BuildContext context) async {
+
+    final singleUseQuestionProvider = Provider.of<QuestionProvider>(context, listen: false);
+    QuestionRetriever querier = QuestionRetriever(singleUseQuestionProvider, amount: 20, category: category, type: type);
+    await querier.fetchAndUpdateQuestions();
+
+    if(gameMode == 'streak') {
+      Navigator.push(  
+        context,
+        MaterialPageRoute(builder: (context) => StreakGame(category, type, score))
+      );
+    } else if(gameMode == 'timed') {
+      Navigator.push(  
+        context,
+        MaterialPageRoute(builder: (context) => TimedGame(category, type, score))
+      );
+    }
+    
+  }
+
+  @override  
+  Widget build(BuildContext context) {
+    return Scaffold(  
+      appBar: AppBar(  
+        centerTitle: true,
+        title: const Text('Loading...'),
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        actions: [
+          IconButton(  
+            icon: const Icon(Icons.home),
+            onPressed: () => Navigator.popUntil(context, ModalRoute.withName('/home')),
+          )
+        ],
+      ),
+      body: FutureBuilder<void>(  
+        future: _fetchQuestions(context),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          } else if (snapshot.hasError) {
+            return const Center(child: Text('Error Loading Game'));
+          } else {
+            return const Center(child: Text('Loading Complete'));
+          }
+        }
+      )
+    );
+  }
+}
