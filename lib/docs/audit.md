@@ -1,6 +1,6 @@
 ## Peer Audit
 
-### Auditor: [name]
-### Commit ID audited: [id]
+### Auditor: Michael Dinh 
+### Commit ID audited: 3966250d
 
-[to be completed]
+I was able to meet with Jake, a representative for group 5 via zoom call to review his app. During our call, he walked me through his app by sharing his screen and went through some of the features that he had in their app. I really liked the creativity that this group had with building an app that revolves around answering trivia questions and having different game modes incorporated into it. One thing that we brought up for the home screen was adding a help button that gives instructions to how to play the game and how each game mode is played. Some of the features that were interesting to me and were utilized from this class was customizing the user’s profile picture by drawing it themselves in a drawing canvas. One thing that I found very amusing was how the popup menu for the drawing customization had a creative feature of having the color option move once it is selected. The suggestion I had for this screen was to change the color of the line icon since it was white, almost blending in with the background which can make it harder to see. Also, the color of the options for the strokes changes after they select a color can be unnecessary since it can affect the readability of the text. From looking at the different screens Jake showed, I found that everything was nicely aligned, however there are some negative spaces that are huge and can be filled by having certain texts be bigger. One fun suggestion that I had was to have different colors of the option box for each game mode to give it flavor and to distinguish the categories, but it is not a major impact since it may throw the whole page off. Overall, I thought group 5 did a great job with this app.
