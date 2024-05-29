@@ -33,7 +33,7 @@ class ScorePage extends StatelessWidget {
                   child: Text(
                     'You got $score question${score == 1 ? '' : 's'} correct!',
                     semanticsLabel:
-                        'Game over. You got $score questions correct!',
+                        'Game over. You got $score question${score == 1 ? '' : 's'} correct!',
                     style: TextStyle(
                         color: Theme.of(context).colorScheme.primary,
                         fontSize: 25.0,
