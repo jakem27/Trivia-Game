@@ -43,7 +43,7 @@ class ScorePage extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                       foregroundColor: Theme.of(context).colorScheme.onPrimary,
                       backgroundColor: Theme.of(context).colorScheme.primary,
-                      overlayColor: Colors.amber,
+                      // overlayColor: Colors.amber, // COMMENTED CUZ THIS WAS THROWING ERRORS.
                       minimumSize: const Size.fromRadius(100.0),
                       shadowColor: Colors.amber,
                       elevation: 20.0),
