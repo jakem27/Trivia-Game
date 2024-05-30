@@ -155,7 +155,7 @@
     Total Score: 85
 
 
-### Subject 8: Logan (UW student)
+### Subject 9: Logan (UW student)
 
     1. I think that I would like to use this Trivia App frequently:    2
     2. I found the Trivia App unnecessarily complex:   3 
