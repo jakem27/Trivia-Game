@@ -13,6 +13,7 @@ import 'package:final_project/views/draw_area.dart';
 import 'package:final_project/views/drawing_painter.dart';
 
 class DrawAreaState extends State<DrawArea> {
+  // GlobalKey to capture the state of the CustomPaint widget
   final GlobalKey _globalKey = GlobalKey();
 
   @override
@@ -24,15 +25,18 @@ class DrawAreaState extends State<DrawArea> {
         height: widget.height,
         child: Consumer<DrawingProvider>(
           builder: (context, drawingProvider, unchangingChild) {
+            // CustomPaint widget to draw on canvas
             return CustomPaint(
               size: Size(widget.width, widget.height),
               painter: DrawingPainter(drawingProvider),
               child: GestureDetector(
+                  // Gesture detection for drawing actions
                   onPanStart: (details) => _panStart(details, drawingProvider),
                   onPanUpdate: (details) =>
                       _panUpdate(details, drawingProvider),
                   onPanEnd: (details) => _panEnd(details, drawingProvider),
                   child: Semantics(
+                    // Accessibility semantics
                     label: 'This is the drawing canvas. It is black in color.',
                     child: Container(
                         width: widget.width,
@@ -47,7 +51,7 @@ class DrawAreaState extends State<DrawArea> {
     );
   }
 
-  // This method is to start drawing with the listed tools, i.e., for the moment
+  // Method to handle start of drawing action
   void _panStart(DragStartDetails details, DrawingProvider drawingProvider) {
     final currentTool = drawingProvider.toolSelected;
 
@@ -73,7 +77,7 @@ class DrawAreaState extends State<DrawArea> {
     }
   }
 
-  // This method handles the period where the user draws with his finger placed on the screen.
+  // Method to handle ongoing drawing action
   void _panUpdate(DragUpdateDetails details, DrawingProvider drawingProvider) {
     final currentTool = drawingProvider.toolSelected;
 
@@ -102,7 +106,7 @@ class DrawAreaState extends State<DrawArea> {
     }
   }
 
-  // This method handles the case when the user is done drawing, i.e., they lift their
+  // Method to handle end of drawing action
   void _panEnd(DragEndDetails details, DrawingProvider drawingProvider) {
     final currentTool = drawingProvider.toolSelected;
     switch (currentTool) {
@@ -123,6 +127,7 @@ class DrawAreaState extends State<DrawArea> {
     drawingProvider.pendingAction = NullAction();
   }
 
+  // Method to save the drawing as an image
   Future<void> saveDrawing() async {
     try {
       RenderRepaintBoundary boundary = _globalKey.currentContext!
