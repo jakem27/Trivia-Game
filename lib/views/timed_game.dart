@@ -74,7 +74,8 @@ class _TimedGameState extends State<TimedGame> {
                   semanticLabel:
                       'Home button. Tap this button to return to the main screen. Your porgress will not be saved.',
                 ),
-                onPressed: () { // when the home button is pressed, the Navigator is popped until we return to the main screen
+                onPressed: () {
+                  // when the home button is pressed, the Navigator is popped until we return to the main screen
                   questionTimer.cancel();
                   Navigator.of(context)
                       .popUntil((route) => !Navigator.of(context).canPop());
@@ -99,7 +100,8 @@ class _TimedGameState extends State<TimedGame> {
                         maxHeight: 75,
                         maxWidth: 75,
                       ),
-                      child: Center( // seconds remaining
+                      child: Center(
+                          // seconds remaining
                           child: Text('$time',
                               semanticsLabel: 'You have $time seconds left',
                               style: const TextStyle(
@@ -118,7 +120,7 @@ class _TimedGameState extends State<TimedGame> {
                     const Spacer(flex: 2)
                   ]),
             ),
-            const SizedBox(height: 60),
+            const SizedBox(height: 20),
             Container(
                 margin: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
@@ -157,46 +159,50 @@ class _TimedGameState extends State<TimedGame> {
                     const SizedBox(height: 10),
                     ElevatedButton(
                         // the next button
-                        onPressed: selected // only enabled when an answer is selected
-                            ? () {
-                                // if the submitted anser is right, increase score and set booleans
-                                if (currentA == questions.last.correctAnswer) {
-                                  setState(() {
-                                    score += 1;
-                                    submitted = true;
-                                    correct = true;
-                                    selected = false;
-                                  });
-                                } else { // if it's wrong, do nothing to the score and set booleans
-                                  setState(() {
-                                    submitted = true;
-                                    correct = false;
-                                    selected = false;
-                                  });
-                                }
-                                // leaves the question on the screen for 1 second and displays the correct answer in green
-                                // if the user got it wrong, the answer they submitted will be red
-                                Timer(const Duration(seconds: 1), () {
-                                  setState(() {
-                                    questions.removeLast();
-                                    submitted = false;
-                                    if (questions.isEmpty) {
-                                      questionTimer.cancel();
-                                      final scoreProvider =
-                                          Provider.of<ScoreProvider>(context,
-                                              listen: false);
-                                      scoreProvider.updateSpeedHighscore(
-                                          newScore: score);
-                                      Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  ScorePage(score)));
+                        onPressed:
+                            selected // only enabled when an answer is selected
+                                ? () {
+                                    // if the submitted anser is right, increase score and set booleans
+                                    if (currentA ==
+                                        questions.last.correctAnswer) {
+                                      setState(() {
+                                        score += 1;
+                                        submitted = true;
+                                        correct = true;
+                                        selected = false;
+                                      });
+                                    } else {
+                                      // if it's wrong, do nothing to the score and set booleans
+                                      setState(() {
+                                        submitted = true;
+                                        correct = false;
+                                        selected = false;
+                                      });
                                     }
-                                  });
-                                });
-                              }
-                            : null,
+                                    // leaves the question on the screen for 1 second and displays the correct answer in green
+                                    // if the user got it wrong, the answer they submitted will be red
+                                    Timer(const Duration(seconds: 1), () {
+                                      setState(() {
+                                        questions.removeLast();
+                                        submitted = false;
+                                        if (questions.isEmpty) {
+                                          questionTimer.cancel();
+                                          final scoreProvider =
+                                              Provider.of<ScoreProvider>(
+                                                  context,
+                                                  listen: false);
+                                          scoreProvider.updateSpeedHighscore(
+                                              newScore: score);
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      ScorePage(score)));
+                                        }
+                                      });
+                                    });
+                                  }
+                                : null,
                         child: Text(
                           'Next',
                           style: const TextStyle(fontSize: 20),
