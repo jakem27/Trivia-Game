@@ -19,7 +19,7 @@ class DrawAreaState extends State<DrawArea> {
   Widget build(BuildContext context) {
     return RepaintBoundary(
       key: _globalKey,
-      child: Container(
+      child: SizedBox(
         width: widget.width,
         height: widget.height,
         child: Consumer<DrawingProvider>(
