@@ -2,16 +2,16 @@
 
 ## Subject 1: Steven (UW undergrad)
 
-    1. I think that I would like to use this [project] frequently:    3
-    2. I found the [project] unnecessarily complex:    2
-    3. I thought the [project] was easy to use:    5
-    4. I think that I would need the support of a technical person to be able to use this [project]:    1
-    5. I found the various functions in this [project] were well integrated:    4
-    6. I thought there was too much inconsistency in this [project]:    3
-    7. I imagine that most people would learn to use this [project] very quickly:    5
-    8. I found the [project] very cumbersome to use:    2
-    9. I felt very confident using the [project]:    4
-    10.I needed to learn a lot of things before I could get going with this [project]:    2
+    1. I think that I would like to use this Trivia App frequently:    3
+    2. I found the Trivia App unnecessarily complex:    2
+    3. I thought the Trivia App was easy to use:    5
+    4. I think that I would need the support of a technical person to be able to use this Trivia App:    1
+    5. I found the various functions in this Trivia App were well integrated:    4
+    6. I thought there was too much inconsistency in this Trivia App:    3
+    7. I imagine that most people would learn to use this Trivia App very quickly:    5
+    8. I found the Trivia App very cumbersome to use:    2
+    9. I felt very confident using the Trivia App:    4
+    10.I needed to learn a lot of things before I could get going with this Trivia App:    2
 
     Sum of odd-numbered questions: 19
     Sum of even-numbered questions: 10
@@ -21,16 +21,16 @@
 
 ## Subject 2: Leo (UW undergrad)
 
-    1. I think that I would like to use this [project] frequently:    1
-    2. I found the [project] unnecessarily complex:    1
-    3. I thought the [project] was easy to use:    4
-    4. I think that I would need the support of a technical person to be able to use this [project]:    1
-    5. I found the various functions in this [project] were well integrated:    5
-    6. I thought there was too much inconsistency in this [project]:    2
-    7. I imagine that most people would learn to use this [project] very quickly:    4
-    8. I found the [project] very cumbersome to use:    2
-    9. I felt very confident using the [project]:    3
-    10.I needed to learn a lot of things before I could get going with this [project]:    3
+    1. I think that I would like to use this Trivia App frequently:    1
+    2. I found the Trivia App unnecessarily complex:    1
+    3. I thought the Trivia App was easy to use:    4
+    4. I think that I would need the support of a technical person to be able to use this Trivia App:    1
+    5. I found the various functions in this Trivia App were well integrated:    5
+    6. I thought there was too much inconsistency in this Trivia App:    2
+    7. I imagine that most people would learn to use this Trivia App very quickly:    4
+    8. I found the Trivia App very cumbersome to use:    2
+    9. I felt very confident using the Trivia App:    3
+    10.I needed to learn a lot of things before I could get going with this Trivia App:    3
 
     Sum of odd-numbered questions: 17
     Sum of even-numbered questions: 9
@@ -40,16 +40,16 @@
 
 ## Subject 3: Sanskar (Middle-schooler)
 
-    1. I think that I would like to use this [project] frequently:    4
-    2. I found the [project] unnecessarily complex:    3
-    3. I thought the [project] was easy to use:    4
-    4. I think that I would need the support of a technical person to be able to use this [project]:    2
-    5. I found the various functions in this [project] were well integrated:    3
-    6. I thought there was too much inconsistency in this [project]:    1
-    7. I imagine that most people would learn to use this [project] very quickly:    4
-    8. I found the [project] very cumbersome to use:    3
-    9. I felt very confident using the [project]:    5
-    10.I needed to learn a lot of things before I could get going with this [project]:    2
+    1. I think that I would like to use this Trivia App frequently:    4
+    2. I found the Trivia App unnecessarily complex:    3
+    3. I thought the Trivia App was easy to use:    4
+    4. I think that I would need the support of a technical person to be able to use this Trivia App:    2
+    5. I found the various functions in this Trivia App were well integrated:    3
+    6. I thought there was too much inconsistency in this Trivia App:    1
+    7. I imagine that most people would learn to use this Trivia App very quickly:    4
+    8. I found the Trivia App very cumbersome to use:    3
+    9. I felt very confident using the Trivia App:    5
+    10.I needed to learn a lot of things before I could get going with this Trivia App:    2
 
     Sum of odd-numbered questions: 20
     Sum of even-numbered questions: 11
@@ -57,18 +57,18 @@
     Usability Score: 71.875
     Total Score: 77.5
 
-## Subject 4: Kamna (Parent and Manager @ Amazon)
+## Subject 1: Kamna (Parent and Manager @ Amazon)
 
-    1. I think that I would like to use this [project] frequently:    1
-    2. I found the [project] unnecessarily complex:    2
-    3. I thought the [project] was easy to use:    5
-    4. I think that I would need the support of a technical person to be able to use this [project]:    1
-    5. I found the various functions in this [project] were well integrated:    5
-    6. I thought there was too much inconsistency in this [project]:    2
-    7. I imagine that most people would learn to use this [project] very quickly:    3
-    8. I found the [project] very cumbersome to use:    1
-    9. I felt very confident using the [project]:    3
-    10.I needed to learn a lot of things before I could get going with this [project]:    1
+    1. I think that I would like to use this Trivia App frequently:    1
+    2. I found the Trivia App unnecessarily complex:    2
+    3. I thought the Trivia App was easy to use:    5
+    4. I think that I would need the support of a technical person to be able to use this Trivia App:    1
+    5. I found the various functions in this Trivia App were well integrated:    5
+    6. I thought there was too much inconsistency in this Trivia App:    2
+    7. I imagine that most people would learn to use this Trivia App very quickly:    3
+    8. I found the Trivia App very cumbersome to use:    1
+    9. I felt very confident using the Trivia App:    3
+    10.I needed to learn a lot of things before I could get going with this Trivia App:    1
 
     Sum of odd-numbered questions: 17
     Sum of even-numbered questions: 7
