@@ -153,3 +153,23 @@
     Learnability Score: 100
     Usability Score: 81.25
     Total Score: 85
+
+
+### Subject 8: Logan (UW student)
+
+    1. I think that I would like to use this Trivia App frequently:    2
+    2. I found the Trivia App unnecessarily complex:   3 
+    3. I thought the Trivia App was easy to use:    5
+    4. I think that I would need the support of a technical person to be able to use this Trivia App: 1
+    5. I found the various functions in this Trivia App were well integrated:  5
+    6. I thought there was too much inconsistency in this Trivia App:  1
+    7. I imagine that most people would learn to use this Trivia App very quickly: 5
+    8. I found the Trivia App very cumbersome to use:  1
+    9. I felt very confident using the Trivia App:  5
+    10.I needed to learn a lot of things before I could get going with this Trivia App: 1
+
+    Sum of odd-numbered questions: 22
+    Sum of even-numbered questions: 7
+    Learnability Score: 100
+    Usability Score: 84.375
+    Total Score: 87.5
