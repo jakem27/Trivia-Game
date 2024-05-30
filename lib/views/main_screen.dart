@@ -30,7 +30,7 @@ class _MainScreenState extends State<MainScreen> {
       appBar: AppBar(
         // Help button in the AppBar leading position
         leading: IconButton(
-          icon: Icon(Icons.help),
+          icon: const Icon(Icons.help),
           color: Theme.of(context).colorScheme.primary,
           onPressed: () => Navigator.push(context,
               MaterialPageRoute(builder: (context) => const HelpPage())),

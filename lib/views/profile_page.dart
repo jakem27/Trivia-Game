@@ -83,7 +83,9 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
             onPressed: () async {
               await _captureAndSaveDrawing(profilePicProvider); // Captures and saves the drawing to ProfilePicProvider
-              Navigator.pop(context, true); // Returns to the previous screen with a true value
+              if(context.mounted) {
+                Navigator.pop(context, true); // Returns to the previous screen with a true value
+              }
             },
           ),
         ],
