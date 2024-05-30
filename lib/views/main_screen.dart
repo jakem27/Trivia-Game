@@ -43,7 +43,7 @@ class _MainScreenState extends State<MainScreen> {
       ),
       body: Column(
         children: <Widget>[
-          const Padding(padding: EdgeInsets.only(top: 100)),
+          const Padding(padding: EdgeInsets.only(top: 70)),
           GestureDetector(
             onTap: () async {
               final result = await Navigator.push(

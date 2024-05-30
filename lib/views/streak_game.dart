@@ -177,7 +177,7 @@ class _StreakGameState extends State<StreakGame> {
         child: ListTile(
       title: Text(
         answer,
-        semanticsLabel: 'Option $index: $answer',
+        semanticsLabel: 'Option ${index + 1}: $answer',
       ),
       tileColor: answer == question.correctAnswer && submitted
           ? Colors.green

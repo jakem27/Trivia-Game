@@ -20,18 +20,21 @@ void main() {
         ChangeNotifierProvider(create: (_) => ProfilePicProvider()),
         ChangeNotifierProvider(create: (_) => QuestionProvider()),
       ],
-      child: MyApp(),
+      child: const MyApp(),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: MainScreen(),
+      debugShowCheckedModeBanner: false,
+      home: const MainScreen(),
       routes: {
-        '/home': (context) => MainScreen(),
+        '/home': (context) => const MainScreen(),
       },
     );
   }

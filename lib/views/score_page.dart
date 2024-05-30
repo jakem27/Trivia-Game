@@ -4,10 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 class ScorePage extends StatelessWidget {
   final int score;
 
-  ScorePage(this.score, {super.key}) {
-    // TODO(spzappa): Update profile provider if score is a new high score
-    // (or decide do that as this view is being pushed or popped)
-  }
+  const ScorePage(this.score, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +44,6 @@ class ScorePage extends StatelessWidget {
                         foregroundColor:
                             Theme.of(context).colorScheme.onPrimary,
                         backgroundColor: Theme.of(context).colorScheme.primary,
-                        // overlayColor: Colors.amber, // COMMENTED CUZ THIS WAS THROWING ERRORS.
                         minimumSize: const Size.fromRadius(100.0),
                         shadowColor: Colors.amber,
                         elevation: 20.0),

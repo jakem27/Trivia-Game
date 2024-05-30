@@ -138,7 +138,7 @@ class Palette extends StatelessWidget {
   Widget _buildColorButton(String name, Color color, DrawingProvider provider) {
     return Semantics(
       label:
-          '${name} color button. ${provider.colorSelected == color ? 'Selected' : 'Not selected'}',
+          '$name color button. ${provider.colorSelected == color ? 'Selected' : 'Not selected'}',
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 500),
         width: screenWidth! *
