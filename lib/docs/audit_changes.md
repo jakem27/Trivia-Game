@@ -1,3 +1,3 @@
 ## Audit Changes
 
-[to be completed]
+Based on our audit from Michael, we updated a few things with our app to make it more accessible. For example, we added a help page that can be accessed from the main menu that describes the various features of the app and how to use them. This will hopefully eliminate any confusion a user might have about the functionality of our app. Also we made some changes to the colors of the tools menu in the profile picture editor to make it more readible, especially for people with low visibility. We decided not to try to fill the screen more because we think it looks good the way it is especially with the typical screen dimensions of a phone. Also We didn't make separate colors for the different category options because we wanted to stick with the theme colors for the whole app.

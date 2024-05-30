@@ -1,4 +1,5 @@
 import 'package:final_project/views/categories.dart';
+import 'package:final_project/views/help_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:final_project/providers/profile_pic_provider.dart';
@@ -26,6 +27,14 @@ class _MainScreenState extends State<MainScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(  
+          icon: Icon(Icons.help),
+          color: Theme.of(context).colorScheme.primary,
+          onPressed: () => Navigator.push( 
+            context,
+            MaterialPageRoute(builder: (context) => const HelpPage())
+          ),
+        ),
         title: Center(
           child: Padding(
             padding: const EdgeInsets.only(top: 50, bottom: 30),
