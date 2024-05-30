@@ -18,10 +18,13 @@
 
 ## Querying web services
 Our project makes use of the Open Trivia Database API (https://opentdb.com/). Through our QuestionRetriever class, we specify the difficulty, category, and type (multiple choice vs true/false) of questions we will be querying the API/database for, as well as how many questions to get. 
-Drawing with Canvas, e.g. for custom UI widgets/components
-Our app allows the user to paint a custom profile picture
-Undo and Redo
-Like in the Drawing App assignment, our drawing canvas allows the user to undo and redo painting actions to create a profile picture 
+
+## Drawing with Canvas, e.g. for custom UI widgets/components
+
+- Our app allows the user to paint a custom profile picture
+
+## Undo and Redo
+- Like in the Drawing App assignment, our drawing canvas allows the user to undo and redo painting actions to create a profile picture 
 
 ## Changes from our original plan:
 - Instead of having an intermediate profile screen between the home screen and the drawing canvas (that would be accessible by clicking the profile picture), we combined the profile page with the home page. Our original design for the home page was to just have the game mode buttons and a small profile picture, but we felt we could better utilize the home screen space by displaying the user’s profile picture and high scores as well.
@@ -49,7 +52,7 @@ Because we had so many different views in this project, we had to make use of di
 
 ## CSE 340 as a whole:
 - The most valuable thing we learned in CSE340 that will help us beyond class is:
- - The most valuable thing I learned in CSE 340 was the art of hunting for a solution. There were a lot of situations where I was stuck and had absolutely no idea of how to fix a bug, and this is where resources like StackOverflow, Flutter Docs, GeeksforGeeks, and sometimes, ChatGPT came in clutch. This skill will be of paramount importance even in the future, when I'm working on projects in the industry or am learning a whole new framework like React Native. While learning something so vast as App development, one is bound to come across big hurdles, especially when they start out. 
+ - The art of hunting for a solution: There were a lot of situations where I was stuck and had absolutely no idea of how to fix a bug, and this is where resources like StackOverflow, Flutter Docs, GeeksforGeeks, and sometimes, ChatGPT came in clutch. This skill will be of paramount importance even in the future, when I'm working on projects in the industry or am learning a whole new framework like React Native. While learning something so vast as App development, one is bound to come across big hurdles, especially when they start out. 
 
 - Some advice we would give ourselves at the start of the quarter:
  - One piece of advice I would have given myself at the start of the quarter - or really to anyone taking this class - is to really try and keep up on assignments and not rely on resubmissions. Resubs are super useful in that you get the opportunity to address specific feedback on areas where you lost points, but with the steady flow of assignments and peer audits to do in this class, having to also juggle revisions of a previous assignment can be hard to handle, especially if the first version of the assignment you submitted was far from complete. 
@@ -57,8 +60,8 @@ Because we had so many different views in this project, we had to make use of di
 Another piece of advice would be to become more familiar with Git
 
 ## Resources Used:
-Flutter and Dart official documentation
-https://stackoverflow.com/questions/56201074/how-to-encode-and-decode-base64-and-base64url-in-flutter-dart : tips on how to combine base64 and utf8 decoders
-https://stackoverflow.com/questions/51983011/when-should-i-use-a-futurebuilder : Tips on how to use FutureBuilder for the loading screen
-https://stackoverflow.com/questions/51338041/how-to-save-image-file-in-flutter-file-selected-using-image-picker-plugin : Advice on saving images for profile picture
+- Flutter and Dart official documentation
+-  https://stackoverflow.com/questions/56201074/how-to-encode-and-decode-base64-and-base64url-in-flutter-dart : tips on how to combine base64 and utf8 decoders
+- https://stackoverflow.com/questions/51983011/when-should-i-use-a-futurebuilder : Tips on how to use FutureBuilder for the loading screen
+- https://stackoverflow.com/questions/51338041/how-to-save-image-file-in-flutter-file-selected-using-image-picker-plugin : Advice on saving images for profile picture
 
