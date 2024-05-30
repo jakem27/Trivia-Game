@@ -58,6 +58,9 @@ class Palette extends StatelessWidget {
               label: 'Blue color button',
               child: _buildColorButton('Blue', Colors.blue, drawingProvider)),
           Semantics(
+              label: 'Orange color button',
+              child: _buildColorButton('Red', Colors.amber, drawingProvider)),
+          Semantics(
               label: 'Black color button',
               child: _buildColorButton('Black', Colors.black, drawingProvider)),
           Semantics(
