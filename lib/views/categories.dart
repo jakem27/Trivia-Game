@@ -4,10 +4,12 @@ import 'package:final_project/models/category.dart';
 import 'package:final_project/views/loading_screen.dart';
 import 'package:final_project/models/question_type.dart';
 
+//This is a stateful widget that allows the user to choose a category
+// and game mode before starting the game. It receives the game mode as a parameter
 class CategoriesPage extends StatefulWidget {
-  final String gameMode;
+  final String gameMode; //game mode selected by player (streak or timed)
 
-  const CategoriesPage(this.gameMode, {super.key});
+  const CategoriesPage(this.gameMode, {super.key}); // initializes the game
 
   @override
   State<CategoriesPage> createState() => _CategoriesPageState();
@@ -15,7 +17,7 @@ class CategoriesPage extends StatefulWidget {
 
 class _CategoriesPageState extends State<CategoriesPage> {
   String? selectedCategory;
-
+  //list of categories for player to choose from
   final List<Map<String, dynamic>> categories = [
     {'name': 'Animals', 'value': QuestionCategory.animals},
     {'name': 'Books', 'value': QuestionCategory.books},
@@ -110,7 +112,9 @@ class _CategoriesPageState extends State<CategoriesPage> {
                         context,
                         MaterialPageRoute(
                           builder: (context) => LoadingScreen(
-                              category, QuestionType.multiple, widget.gameMode),
+                              category, //passes the category selected by the player to LoadingScreen
+                              QuestionType.multiple,
+                              widget.gameMode),//Passes the game mode selected by user to the LoadingScreen
                         ),
                       );
                     }
