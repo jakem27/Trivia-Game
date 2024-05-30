@@ -1,6 +1,7 @@
 # Trivia App
 ## Getting Started
-This project is written in Dart and Flutter, which will need to be installed to run the project.
+This project is written in Dart and Flutter, which will need to be installed to run the project (Dart: >=3.3.0 <4.0.0, Flutter: >=3.19.2
+).
 
 To run, clone/download this repository. Then in the terminal, navigate to the project directory (`cd project_directory_name_here`) and execute the following:
 ```
