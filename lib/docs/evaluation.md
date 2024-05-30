@@ -173,3 +173,9 @@
     Learnability Score: 100
     Usability Score: 84.375
     Total Score: 87.5
+
+
+### Average Scores:
+    Average Learnability Score: 84.72
+    Average Usability Score: 78.47
+    Average Total Score: 77.78
