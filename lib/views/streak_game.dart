@@ -4,6 +4,7 @@ import 'package:final_project/providers/score_provider.dart';
 import 'package:final_project/views/score_page.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/models/quiz_question.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:final_project/providers/question_provider.dart';
 import 'dart:async';
@@ -113,59 +114,67 @@ class _StreakGameState extends State<StreakGame> {
                     const SizedBox(height: 10),
                     ElevatedButton(
                         // the next button
-                        onPressed: selected // is only enabled if an answer is selected
-                            ? () {
-                                // if the submitted answer was right, increase score and set booleans
-                                if (currentA == questions.last.correctAnswer) {
-                                  setState(() {
-                                    score += 1;
-                                    submitted = true;
-                                    correct = true;
-                                    selected = false;
-                                  });
-                                  // display the correct answer in green for one second
-                                  Timer(const Duration(seconds: 1), () {
-                                    setState(() {
-                                      questions.removeLast();
-                                      submitted = false;
-                                      // if the provider runs out of questions, go to score page
-                                      if (questions.isEmpty) {
+                        onPressed:
+                            selected // is only enabled if an answer is selected
+                                ? () {
+                                    // if the submitted answer was right, increase score and set booleans
+                                    if (currentA ==
+                                        questions.last.correctAnswer) {
+                                      setState(() {
+                                        score += 1;
+                                        submitted = true;
+                                        correct = true;
+                                        selected = false;
+                                      });
+                                      // display the correct answer in green for one second
+                                      Timer(const Duration(seconds: 1), () {
+                                        setState(() {
+                                          questions.removeLast();
+                                          submitted = false;
+                                          // if the provider runs out of questions, go to score page
+                                          if (questions.isEmpty) {
+                                            final scoreProvider =
+                                                Provider.of<ScoreProvider>(
+                                                    context,
+                                                    listen: false);
+                                            scoreProvider.updateStreakHighscore(
+                                                // update high score
+                                                newScore: score);
+                                            Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        ScorePage(score)));
+                                          }
+                                        });
+                                      });
+                                    } else {
+                                      // if the submitted answer is wrong
+                                      setState(() {
+                                        // set booleans
+                                        correct = false;
+                                        submitted = true;
+                                        selected = false;
+                                      });
+
+                                      // display the submitted answer in red and the correct answer in green for 1 second
+                                      Timer(const Duration(seconds: 1), () {
                                         final scoreProvider =
                                             Provider.of<ScoreProvider>(context,
                                                 listen: false);
-                                        scoreProvider.updateStreakHighscore( // update high score
+                                        scoreProvider.updateStreakHighscore(
+                                            // update high score
                                             newScore: score);
                                         Navigator.push(
+                                            // go to score page
                                             context,
                                             MaterialPageRoute(
                                                 builder: (context) =>
                                                     ScorePage(score)));
-                                      }
-                                    });
-                                  });
-                                } else { // if the submitted answer is wrong
-                                  setState(() { // set booleans
-                                    correct = false;
-                                    submitted = true;
-                                    selected = false;
-                                  });
-
-                                  // display the submitted answer in red and the correct answer in green for 1 second
-                                  Timer(const Duration(seconds: 1), () {
-                                    final scoreProvider =
-                                        Provider.of<ScoreProvider>(context,
-                                            listen: false);
-                                    scoreProvider.updateStreakHighscore( // update high score
-                                        newScore: score);
-                                    Navigator.push( // go to score page
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                ScorePage(score)));
-                                  });
-                                }
-                              }
-                            : null,
+                                      });
+                                    }
+                                  }
+                                : null,
                         child: Text(
                           'Next',
                           style: const TextStyle(fontSize: 20),
@@ -186,15 +195,18 @@ class _StreakGameState extends State<StreakGame> {
       BuildContext context, String answer, int index, QuizQuestion question) {
     return Card(
         child: ListTile(
-      title: Text( // answer
+      title: Text(
+        // answer
         answer,
         semanticsLabel: 'Option ${index + 1}: $answer',
       ),
-      tileColor: answer == question.correctAnswer && submitted // handles the color
-          ? Colors.green
-          : Colors.white,
+      tileColor:
+          answer == question.correctAnswer && submitted // handles the color
+              ? Colors.green
+              : Colors.white,
       textColor: Colors.black,
-      leading: switch (index) { // leading icon
+      leading: switch (index) {
+        // leading icon
         0 => const Icon(Icons.looks_one_rounded),
         1 => const Icon(Icons.looks_two_rounded),
         2 => const Icon(Icons.looks_3_rounded),
@@ -202,7 +214,8 @@ class _StreakGameState extends State<StreakGame> {
         _ => null
       },
       onTap: () {
-        setState(() { // set current answer to this and selected to true
+        setState(() {
+          // set current answer to this and selected to true
           currentA = answer;
           selected = true;
         });
