@@ -59,4 +59,6 @@ Another piece of advice would be to become more familiar with Git
 ## Resources Used:
 Flutter and Dart official documentation
 https://stackoverflow.com/questions/56201074/how-to-encode-and-decode-base64-and-base64url-in-flutter-dart : tips on how to combine base64 and utf8 decoders
+https://stackoverflow.com/questions/51983011/when-should-i-use-a-futurebuilder : Tips on how to use FutureBuilder for the loading screen
+https://stackoverflow.com/questions/51338041/how-to-save-image-file-in-flutter-file-selected-using-image-picker-plugin : Advice on saving images for profile picture
 
