@@ -7,6 +7,7 @@ import 'package:final_project/models/quiz_question.dart';
 import 'package:provider/provider.dart';
 import 'package:final_project/providers/question_provider.dart';
 import 'dart:async';
+import 'package:google_fonts/google_fonts.dart';
 
 class TimedGame extends StatefulWidget {
   final QuestionCategory category;
@@ -57,12 +58,15 @@ class _TimedGameState extends State<TimedGame> {
         appBar: AppBar(
           automaticallyImplyLeading: false,
           centerTitle: true,
-          title: const Text(
+          title: Text(
             'Speed Round',
+            style: GoogleFonts.pressStart2p(
+                textStyle:
+                    const TextStyle(color: Colors.deepPurple, fontSize: 25)),
             semanticsLabel:
                 'Welcome to the Speed / Timed round. Here, you have 60 seconds to answer as many questions correctly as you can.',
           ),
-          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+          backgroundColor: Colors.white,
           actions: [
             IconButton(
                 icon: const Icon(
