@@ -32,7 +32,7 @@ class Palette extends StatelessWidget {
           const Divider(),
           _buildToolButton(
               name: 'Line',
-              icon: Icons.timeline_sharp,
+              icon: Icons.timeline,
               tool: Tools.line,
               provider: drawingProvider),
           _buildToolButton(
@@ -60,10 +60,6 @@ class Palette extends StatelessWidget {
           Semantics(
               label: 'Black color button',
               child: _buildColorButton('Black', Colors.black, drawingProvider)),
-          Semantics(
-              label: 'Yellow color button',
-              child:
-                  _buildColorButton('Yellow', Colors.yellow, drawingProvider)),
           Semantics(
               label: 'Brown color button',
               child: _buildColorButton('Brown', Colors.brown, drawingProvider)),
@@ -138,7 +134,7 @@ class Palette extends StatelessWidget {
   Widget _buildColorButton(String name, Color color, DrawingProvider provider) {
     return Semantics(
       label:
-          '$name color button. ${provider.colorSelected == color ? 'Selected' : 'Not selected'}',
+          '${name} color button. ${provider.colorSelected == color ? 'Selected' : 'Not selected'}',
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 500),
         width: screenWidth! *
