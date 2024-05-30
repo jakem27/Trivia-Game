@@ -1,4 +1,5 @@
 import 'package:final_project/views/categories.dart';
+import 'package:final_project/views/help_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:final_project/providers/profile_pic_provider.dart';
@@ -21,13 +22,19 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Access ScoreProvider to display scores
     final scoreProvider = Provider.of<ScoreProvider>(context);
-    // Access ProfilePicProvider to display and update profile picture
     final profilePicProvider = Provider.of<ProfilePicProvider>(context);
 
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(  
+          icon: Icon(Icons.help),
+          color: Theme.of(context).colorScheme.primary,
+          onPressed: () => Navigator.push( 
+            context,
+            MaterialPageRoute(builder: (context) => const HelpPage())
+          ),
+        ),
         title: Center(
           child: Padding(
             padding: const EdgeInsets.only(top: 50, bottom: 30),
@@ -45,11 +52,9 @@ class _MainScreenState extends State<MainScreen> {
       ),
       body: Column(
         children: <Widget>[
-          const Padding(padding: EdgeInsets.only(top: 100)),
-          // GestureDetector to allow tapping on the profile picture to edit it
+          const Padding(padding: EdgeInsets.only(top: 70)),
           GestureDetector(
             onTap: () async {
-              // Navigate to ProfilePage for drawing profile picture
               final result = await Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -60,8 +65,8 @@ class _MainScreenState extends State<MainScreen> {
                 ),
               );
               if (result == true) {
-                // Rebuild the UI if the profile picture is updated
-                setState(() {});
+                setState(
+                    () {}); // This will rebuild the UI so that the image is updated
               }
             },
             child: Container(
@@ -72,7 +77,7 @@ class _MainScreenState extends State<MainScreen> {
                     color: Colors.deepPurpleAccent.withOpacity(0.4),
                     spreadRadius: 7,
                     blurRadius: 15,
-                    offset: const Offset(0, 3), // Changes position of shadow
+                    offset: const Offset(0, 3), // changes position of shadow
                   ),
                 ],
               ),
@@ -90,7 +95,6 @@ class _MainScreenState extends State<MainScreen> {
             ),
           ),
           const Padding(padding: EdgeInsets.only(bottom: 35)),
-          // Display the longest streak high score
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -108,7 +112,6 @@ class _MainScreenState extends State<MainScreen> {
             ],
           ),
           const Padding(padding: EdgeInsets.only(bottom: 20)),
-          // Display the timed round high score
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -127,7 +130,6 @@ class _MainScreenState extends State<MainScreen> {
             ],
           ),
           const Padding(padding: EdgeInsets.only(bottom: 50)),
-          // Button to navigate to the categories page for Streak Round
           SizedBox(
             width: 235,
             child: ElevatedButton(
@@ -163,7 +165,6 @@ class _MainScreenState extends State<MainScreen> {
             ),
           ),
           const Padding(padding: EdgeInsets.only(bottom: 30)),
-          // Button to navigate to the categories page for Speed Round
           SizedBox(
             width: 235,
             child: ElevatedButton(
