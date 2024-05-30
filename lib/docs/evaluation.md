@@ -135,7 +135,7 @@
     Usability Score: 68.75
     Total Score: 67.5
 
-### Subject 7: Zachary (UW student)
+### Subject 8: Zachary (UW student)
 
     1. I think that I would like to use this Trivia App frequently:    4
     2. I found the Trivia App unnecessarily complex:    1
