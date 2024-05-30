@@ -22,18 +22,18 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Accessing ScoreProvider and ProfilePicProvider using Provider
     final scoreProvider = Provider.of<ScoreProvider>(context);
     final profilePicProvider = Provider.of<ProfilePicProvider>(context);
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(  
+        // Help button in the AppBar leading position
+        leading: IconButton(
           icon: Icon(Icons.help),
           color: Theme.of(context).colorScheme.primary,
-          onPressed: () => Navigator.push( 
-            context,
-            MaterialPageRoute(builder: (context) => const HelpPage())
-          ),
+          onPressed: () => Navigator.push(context,
+              MaterialPageRoute(builder: (context) => const HelpPage())),
         ),
         title: Center(
           child: Padding(
@@ -53,8 +53,10 @@ class _MainScreenState extends State<MainScreen> {
       body: Column(
         children: <Widget>[
           const Padding(padding: EdgeInsets.only(top: 70)),
+          // GestureDetector to handle tapping on the profile picture
           GestureDetector(
             onTap: () async {
+              // Navigate to ProfilePage for drawing profile picture
               final result = await Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -65,8 +67,8 @@ class _MainScreenState extends State<MainScreen> {
                 ),
               );
               if (result == true) {
-                setState(
-                    () {}); // This will rebuild the UI so that the image is updated
+                // Rebuild the UI to reflect changes in the profile picture
+                setState(() {});
               }
             },
             child: Container(
@@ -77,7 +79,7 @@ class _MainScreenState extends State<MainScreen> {
                     color: Colors.deepPurpleAccent.withOpacity(0.4),
                     spreadRadius: 7,
                     blurRadius: 15,
-                    offset: const Offset(0, 3), // changes position of shadow
+                    offset: const Offset(0, 3), // Changes position of shadow
                   ),
                 ],
               ),
@@ -95,6 +97,7 @@ class _MainScreenState extends State<MainScreen> {
             ),
           ),
           const Padding(padding: EdgeInsets.only(bottom: 35)),
+          // Display the longest streak high score
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -112,6 +115,7 @@ class _MainScreenState extends State<MainScreen> {
             ],
           ),
           const Padding(padding: EdgeInsets.only(bottom: 20)),
+          // Display the timed round high score
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -130,6 +134,7 @@ class _MainScreenState extends State<MainScreen> {
             ],
           ),
           const Padding(padding: EdgeInsets.only(bottom: 50)),
+          // Button to navigate to the categories page for Streak Round
           SizedBox(
             width: 235,
             child: ElevatedButton(
@@ -165,6 +170,7 @@ class _MainScreenState extends State<MainScreen> {
             ),
           ),
           const Padding(padding: EdgeInsets.only(bottom: 30)),
+          // Button to navigate to the categories page for Speed Round
           SizedBox(
             width: 235,
             child: ElevatedButton(
