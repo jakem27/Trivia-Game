@@ -42,12 +42,15 @@ class _StreakGameState extends State<StreakGame> {
         appBar: AppBar(
           automaticallyImplyLeading: false,
           centerTitle: true,
-          title: const Text(
+          title: Text(
             'Streak Round',
+            style: GoogleFonts.pressStart2p(
+                textStyle:
+                    const TextStyle(color: Colors.deepPurple, fontSize: 25)),
             semanticsLabel:
                 'Welcome to the Streak Round. You will be asked questions until you get a question wrong!',
           ),
-          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+          backgroundColor: Colors.white,
           actions: [
             IconButton(
               icon: const Icon(
