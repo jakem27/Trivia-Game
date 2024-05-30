@@ -4,9 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class Palette extends StatelessWidget {
-  Palette(BuildContext context, {super.key});
-  double? screenHeight;
-  double? screenWidth;
+  const Palette(BuildContext context, {super.key});
 
   // This class builds a palette for the drawing app. It is divided into two sections,
   // the top section is for choosing the drawing tool and the bottom half is for choosing
@@ -15,8 +13,8 @@ class Palette extends StatelessWidget {
   // provider.
   @override
   Widget build(BuildContext context) {
-    screenHeight = MediaQuery.of(context).size.height;
-    screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.of(context).size.width;
     return Consumer<DrawingProvider>(
       builder: (context, drawingProvider, unchangingChild) => ListView(
         scrollDirection: Axis.vertical,
@@ -34,48 +32,59 @@ class Palette extends StatelessWidget {
               name: 'Line',
               icon: Icons.timeline,
               tool: Tools.line,
-              provider: drawingProvider),
+              provider: drawingProvider,
+              screenHeight: screenHeight),
           _buildToolButton(
               name: 'Stroke',
               icon: Icons.brush,
               tool: Tools.stroke,
-              provider: drawingProvider),
+              provider: drawingProvider,
+              screenHeight: screenHeight),
           _buildToolButton(
               name: 'Oval',
               icon: Icons.circle,
               tool: Tools.oval,
-              provider: drawingProvider),
+              provider: drawingProvider,
+              screenHeight: screenHeight),
           // Add missing tools here
           const Divider(),
           Semantics(
               label: 'Red color button',
-              child: _buildColorButton('Red', Colors.red, drawingProvider)),
+              child: _buildColorButton('Red', Colors.red, drawingProvider,
+                  screenHeight, screenWidth)),
           Semantics(
               label: 'Green color button',
-              child: _buildColorButton('Green', Colors.green, drawingProvider)),
+              child: _buildColorButton('Green', Colors.green, drawingProvider,
+                  screenHeight, screenWidth)),
           // Add more colors here
           Semantics(
               label: 'Blue color button',
-              child: _buildColorButton('Blue', Colors.blue, drawingProvider)),
+              child: _buildColorButton('Blue', Colors.blue, drawingProvider,
+                  screenHeight, screenWidth)),
           Semantics(
               label: 'Orange color button',
-              child: _buildColorButton('Red', Colors.amber, drawingProvider)),
+              child: _buildColorButton('Amber', Colors.amber, drawingProvider,
+                  screenHeight, screenWidth)),
           Semantics(
               label: 'Black color button',
-              child: _buildColorButton('Black', Colors.black, drawingProvider)),
+              child: _buildColorButton('Black', Colors.black, drawingProvider,
+                  screenHeight, screenWidth)),
           Semantics(
               label: 'Brown color button',
-              child: _buildColorButton('Brown', Colors.brown, drawingProvider)),
+              child: _buildColorButton('Brown', Colors.brown, drawingProvider,
+                  screenHeight, screenWidth)),
           Semantics(
               label: 'Pink color button',
-              child: _buildColorButton('Pink', Colors.pink, drawingProvider)),
+              child: _buildColorButton('Pink', Colors.pink, drawingProvider,
+                  screenHeight, screenWidth)),
           Semantics(
               label: 'Purple color button',
-              child:
-                  _buildColorButton('Purple', Colors.purple, drawingProvider)),
+              child: _buildColorButton('Purple', Colors.purple, drawingProvider,
+                  screenHeight, screenWidth)),
           Semantics(
               label: 'Teal color button',
-              child: _buildColorButton('Teal', Colors.teal, drawingProvider))
+              child: _buildColorButton('Teal', Colors.teal, drawingProvider,
+                  screenHeight, screenWidth))
         ],
       ),
     );
@@ -84,12 +93,12 @@ class Palette extends StatelessWidget {
   // This method allows the user to select the drawing tool using an InkWell widget. If the tool is already
   // selected, this tool is de-selected. The tool selected is highlighted in the current color of the provider
   // to help the user see which tool is selected.
-  Widget _buildToolButton({
-    required String name,
-    required IconData icon,
-    required Tools tool,
-    required DrawingProvider provider,
-  }) {
+  Widget _buildToolButton(
+      {required String name,
+      required IconData icon,
+      required Tools tool,
+      required DrawingProvider provider,
+      required double screenHeight}) {
     return Semantics(
       label:
           '$name tool button. ${provider.toolSelected == tool ? 'Selected' : 'Not selected'}',
@@ -104,7 +113,7 @@ class Palette extends StatelessWidget {
           }
         },
         child: Padding(
-          padding: EdgeInsets.all(screenHeight! / 35),
+          padding: EdgeInsets.all(screenHeight / 35),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -134,10 +143,11 @@ class Palette extends StatelessWidget {
   // This method builds a single AnimatedContainer button for the user to select the color for drawing.
   // The default color selected is blue. Everytime the user selects a color, the button for the color enlarges
   // so that there's a clear distinction between that color and the rest.
-  Widget _buildColorButton(String name, Color color, DrawingProvider provider) {
+  Widget _buildColorButton(String name, Color color, DrawingProvider provider,
+      screenHeight, screenWidth) {
     return Semantics(
       label:
-          '${name} color button. ${provider.colorSelected == color ? 'Selected' : 'Not selected'}',
+          '$name color button. ${provider.colorSelected == color ? 'Selected' : 'Not selected'}',
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 500),
         width: screenWidth! *
