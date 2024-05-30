@@ -57,7 +57,7 @@
     Usability Score: 71.875
     Total Score: 77.5
 
-## Subject 1: Kamna (Parent and Manager @ Amazon)
+## Subject 4: Kamna (Parent and Manager @ Amazon)
 
     1. I think that I would like to use this [project] frequently:    1
     2. I found the [project] unnecessarily complex:    2
