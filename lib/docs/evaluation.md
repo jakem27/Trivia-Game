@@ -1,6 +1,6 @@
-# Evaluation
+# SUS Testing Evaluation
 
-## Subject 1: Steven (UW undergrad)
+### Subject 1: Steven (UW undergrad)
 
     1. I think that I would like to use this Trivia App frequently:    3
     2. I found the Trivia App unnecessarily complex:    2
@@ -19,7 +19,7 @@
     Usability Score: 71.875
     Total Score: 72.5
 
-## Subject 2: Leo (UW undergrad)
+### Subject 2: Leo (UW undergrad)
 
     1. I think that I would like to use this Trivia App frequently:    1
     2. I found the Trivia App unnecessarily complex:    1
@@ -38,7 +38,7 @@
     Usability Score: 68.75
     Total Score: 65
 
-## Subject 3: Sanskar (Middle-schooler)
+### Subject 3: Sanskar (Middle-schooler)
 
     1. I think that I would like to use this Trivia App frequently:    4
     2. I found the Trivia App unnecessarily complex:    3
@@ -57,7 +57,7 @@
     Usability Score: 71.875
     Total Score: 77.5
 
-## Subject 1: Kamna (Parent and Manager @ Amazon)
+### Subject 1: Kamna (Parent and Manager @ Amazon)
 
     1. I think that I would like to use this Trivia App frequently:    1
     2. I found the Trivia App unnecessarily complex:    2
