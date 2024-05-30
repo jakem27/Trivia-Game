@@ -1,11 +1,13 @@
 ## Topics applied:
-Properties of People: Vision
-While considering properties of vision, we focused on the principles of color perception, visual hierarchy, and legibility. 
-In regards to color, our answer buttons turn green when a correct answer is selected and red when an incorrect answer is selected by the player, which ties into the natural associations with these colors and provides instant feedback to players
-We also used a high-contrast background for text elements, which has light colored-text on a dark background so players can easily read the text
-We introduced a clear visual hierarchy. Since people tend to read from top-to-bottom, our questions are present in a larger font at the top, and the answer choices are at the bottom. 
-Properties of People: Motor Control (e.g. Fitts’s Law)
-We paid attention to Fitts’s Law by making sure that our answer buttons are large and appropriately spaced, making them easy targets for the players to select while they are in game mode. 
+
+## Properties of People: Vision
+-  While considering properties of vision, we focused on the principles of color perception, visual hierarchy, and legibility. 
+- In regards to color, our answer buttons turn green when a correct answer is selected and red when an incorrect answer is selected by the player, which ties into the natural associations with these colors and provides instant feedback to players
+- We also used a high-contrast background for text elements, which has light colored-text on a dark background so players can easily read the text
+- We introduced a clear visual hierarchy. Since people tend to read from top-to-bottom, our questions are present in a larger font at the top, and the answer choices are at the bottom. 
+
+## Properties of People: Motor Control (e.g. Fitts’s Law)
+- We paid attention to Fitts’s Law by making sure that our answer buttons are large and appropriately spaced, making them easy targets for the players to select while they are in game mode. 
 
 
 ## Stateless & stateful widgets
