@@ -21,10 +21,10 @@ class TimedGame extends StatefulWidget {
 class _TimedGameState extends State<TimedGame> {
   int score = 0;
   int time = 60;
-  String currentA = '';
-  bool selected = false;
-  bool submitted = false;
-  bool correct = false;
+  String currentA = ''; // current answer selected
+  bool selected = false; // whether or not an answer is selected
+  bool submitted = false; // whether or not an answer has been submitted
+  bool correct = false; // whether or not the submitted answer was correct
   late List<QuizQuestion> questions;
   late Timer questionTimer;
 
@@ -35,6 +35,7 @@ class _TimedGameState extends State<TimedGame> {
         Provider.of<QuestionProvider>(context, listen: false);
     questions = singleUseQuestionProvider.questions;
 
+    // runs the timer on the screen
     questionTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       setState(() {
         time -= 1;
@@ -69,7 +70,7 @@ class _TimedGameState extends State<TimedGame> {
                   semanticLabel:
                       'Home button. Tap this button to return to the main screen. Your porgress will not be saved.',
                 ),
-                onPressed: () {
+                onPressed: () { // when the home button is pressed, the Navigator is popped until we return to the main screen
                   questionTimer.cancel();
                   Navigator.of(context)
                       .popUntil((route) => !Navigator.of(context).canPop());
@@ -94,7 +95,7 @@ class _TimedGameState extends State<TimedGame> {
                         maxHeight: 75,
                         maxWidth: 75,
                       ),
-                      child: Center(
+                      child: Center( // seconds remaining
                           child: Text('$time',
                               semanticsLabel: 'You have $time seconds left',
                               style: const TextStyle(
@@ -103,6 +104,7 @@ class _TimedGameState extends State<TimedGame> {
                                   color: Colors.white))),
                     ),
                     const Spacer(flex: 1),
+                    // current score
                     Text('Score: $score',
                         semanticsLabel: 'Your current score is $score',
                         style: TextStyle(
@@ -151,8 +153,9 @@ class _TimedGameState extends State<TimedGame> {
                     const SizedBox(height: 10),
                     ElevatedButton(
                         // the next button
-                        onPressed: selected
+                        onPressed: selected // only enabled when an answer is selected
                             ? () {
+                                // if the submitted anser is right, increase score and set booleans
                                 if (currentA == questions.last.correctAnswer) {
                                   setState(() {
                                     score += 1;
@@ -160,14 +163,15 @@ class _TimedGameState extends State<TimedGame> {
                                     correct = true;
                                     selected = false;
                                   });
-                                } else {
+                                } else { // if it's wrong, do nothing to the score and set booleans
                                   setState(() {
-                                    //score -= 1;
                                     submitted = true;
                                     correct = false;
                                     selected = false;
                                   });
                                 }
+                                // leaves the question on the screen for 1 second and displays the correct answer in green
+                                // if the user got it wrong, the answer they submitted will be red
                                 Timer(const Duration(seconds: 1), () {
                                   setState(() {
                                     questions.removeLast();
@@ -204,13 +208,14 @@ class _TimedGameState extends State<TimedGame> {
         ));
   }
 
+  // Creates a tile for one answer
   Widget _createListElement(
       BuildContext context, String answer, int index, QuizQuestion question) {
     return Card(
         child: ListTile(
       title: Text(
         answer,
-        semanticsLabel: 'Option ${index + 1}: $answer',
+        semanticsLabel: 'Option $index: $answer',
       ),
       tileColor: answer == question.correctAnswer && submitted
           ? Colors.green
@@ -231,6 +236,7 @@ class _TimedGameState extends State<TimedGame> {
       },
       selected: currentA == answer,
       selectedColor: Colors.black,
+      // handles the colors when a guess is submitted
       selectedTileColor: submitted
           ? (correct ? Colors.green : Colors.red)
           : Theme.of(context).colorScheme.inversePrimary,

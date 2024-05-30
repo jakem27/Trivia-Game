@@ -22,14 +22,15 @@ class StreakGame extends StatefulWidget {
 class _StreakGameState extends State<StreakGame> {
   int score = 0;
   String currentA = '';
-  bool selected = false;
-  bool submitted = false;
-  bool correct = false;
+  bool selected = false; // whether an answer has been selected
+  bool submitted = false; // whether an answer has been submitted
+  bool correct = false; // whether a submitted answer was correct
   late List<QuizQuestion> questions;
 
   @override
   void initState() {
     super.initState();
+    // gets the questions from the provider
     final singleUseQuestionProvider =
         Provider.of<QuestionProvider>(context, listen: false);
     questions = singleUseQuestionProvider.questions;
@@ -54,6 +55,7 @@ class _StreakGameState extends State<StreakGame> {
                 semanticLabel:
                     'Home button. Click on this button to return to the main screen',
               ),
+              // when home button is pressed, Navigator is popped until it returns to the main screen
               onPressed: () => Navigator.of(context)
                   .popUntil((route) => !Navigator.of(context).canPop()),
             )
@@ -62,6 +64,7 @@ class _StreakGameState extends State<StreakGame> {
         body: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // displays the current score
             Text('Score: $score',
                 semanticsLabel: 'You current score is $score',
                 style: TextStyle(
@@ -107,8 +110,9 @@ class _StreakGameState extends State<StreakGame> {
                     const SizedBox(height: 10),
                     ElevatedButton(
                         // the next button
-                        onPressed: selected
+                        onPressed: selected // is only enabled if an answer is selected
                             ? () {
+                                // if the submitted answer was right, increase score and set booleans
                                 if (currentA == questions.last.correctAnswer) {
                                   setState(() {
                                     score += 1;
@@ -116,15 +120,17 @@ class _StreakGameState extends State<StreakGame> {
                                     correct = true;
                                     selected = false;
                                   });
+                                  // display the correct answer in green for one second
                                   Timer(const Duration(seconds: 1), () {
                                     setState(() {
                                       questions.removeLast();
                                       submitted = false;
+                                      // if the provider runs out of questions, go to score page
                                       if (questions.isEmpty) {
                                         final scoreProvider =
                                             Provider.of<ScoreProvider>(context,
                                                 listen: false);
-                                        scoreProvider.updateStreakHighscore(
+                                        scoreProvider.updateStreakHighscore( // update high score
                                             newScore: score);
                                         Navigator.push(
                                             context,
@@ -134,20 +140,21 @@ class _StreakGameState extends State<StreakGame> {
                                       }
                                     });
                                   });
-                                } else {
-                                  setState(() {
+                                } else { // if the submitted answer is wrong
+                                  setState(() { // set booleans
                                     correct = false;
                                     submitted = true;
                                     selected = false;
                                   });
 
+                                  // display the submitted answer in red and the correct answer in green for 1 second
                                   Timer(const Duration(seconds: 1), () {
                                     final scoreProvider =
                                         Provider.of<ScoreProvider>(context,
                                             listen: false);
-                                    scoreProvider.updateStreakHighscore(
+                                    scoreProvider.updateStreakHighscore( // update high score
                                         newScore: score);
-                                    Navigator.push(
+                                    Navigator.push( // go to score page
                                         context,
                                         MaterialPageRoute(
                                             builder: (context) =>
@@ -171,19 +178,20 @@ class _StreakGameState extends State<StreakGame> {
         ));
   }
 
+  // creates a tile for a single answer in the list of answers
   Widget _createListElement(
       BuildContext context, String answer, int index, QuizQuestion question) {
     return Card(
         child: ListTile(
-      title: Text(
+      title: Text( // answer
         answer,
         semanticsLabel: 'Option ${index + 1}: $answer',
       ),
-      tileColor: answer == question.correctAnswer && submitted
+      tileColor: answer == question.correctAnswer && submitted // handles the color
           ? Colors.green
           : Colors.white,
       textColor: Colors.black,
-      leading: switch (index) {
+      leading: switch (index) { // leading icon
         0 => const Icon(Icons.looks_one_rounded),
         1 => const Icon(Icons.looks_two_rounded),
         2 => const Icon(Icons.looks_3_rounded),
@@ -191,13 +199,14 @@ class _StreakGameState extends State<StreakGame> {
         _ => null
       },
       onTap: () {
-        setState(() {
+        setState(() { // set current answer to this and selected to true
           currentA = answer;
           selected = true;
         });
       },
       selected: currentA == answer,
       selectedColor: Colors.black,
+      // handles the color when an answer is submitted
       selectedTileColor: submitted
           ? (correct ? Colors.green : Colors.red)
           : Theme.of(context).colorScheme.inversePrimary,

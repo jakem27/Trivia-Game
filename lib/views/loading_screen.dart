@@ -7,6 +7,7 @@ import 'package:final_project/providers/question_provider.dart';
 import 'package:final_project/helpers/question_retriever.dart';
 import 'package:final_project/views/timed_game.dart';
 
+// retrieves data from the API then starts the game 
 class LoadingScreen extends StatelessWidget {
   final QuestionCategory category;
   final QuestionType type;
@@ -14,6 +15,7 @@ class LoadingScreen extends StatelessWidget {
 
   const LoadingScreen(this.category, this.type, this.gameMode, {super.key});
 
+  // Uses QuestionRetriever to query the API with the given category and type
   Future<void> _fetchQuestions(BuildContext context) async {
     final singleUseQuestionProvider =
         Provider.of<QuestionProvider>(context, listen: false);
@@ -21,6 +23,7 @@ class LoadingScreen extends StatelessWidget {
         amount: 50, category: category, type: type);
     await querier.fetchAndUpdateQuestions();
 
+    // Once the data is retrieved, starts the game based on which gameMode is provided
     if (context.mounted) {
       if (gameMode == 'streak') {
         Navigator.push(
@@ -62,15 +65,16 @@ class LoadingScreen extends StatelessWidget {
         body: FutureBuilder<void>(
             future: _fetchQuestions(context),
             builder: (context, snapshot) {
+              // While waiting for the API retrieval, displays a circular loading widget
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(child: CircularProgressIndicator());
-              } else if (snapshot.hasError) {
+              } else if (snapshot.hasError) { // if there is an error with the retrieval, a message is displayed on screen
                 return const Center(
                     child: Text(
                   'Error Loading Game',
                   semanticsLabel: 'Error loading Game',
                 ));
-              } else {
+              } else { // replaces the loading widget with 'Loading Complete'. This isn't actually seen however because the game page is pushed onto the Navigator
                 return const Center(
                     child: Text(
                   'Loading Complete',
